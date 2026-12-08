@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7f3ee">
+<title>Meal Plan | December 8-13, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%23e3ddec%22/%3E%3Cpath d=%22M20 14v18m-6-18v12q0 8 6 8t6-8V14m-6 20v17m22-37v37m0-37q-12 10 0 23%22 stroke=%22%23595477%22 fill=%22none%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f3ee;--cream2:#ede8e1;--cream3:#e2dbd2;
+  --green:#3a6b4a;--green-light:#eaf1ec;
+  --amber:#c8873a;--amber-light:#fdf0e3;
+  --red-light:#fdecea;--red:#c0504a;
+  --blue-light:#e8f0fb;--blue:#3a5fa0;
+  --purple-light:#eeedfe;--purple:#3c3489;
+  --teal-light:#e1f5ee;--teal:#0f6e56;
+  --text:#2a2520;--text2:#6b5f55;--text3:#9c8f84;
+  --border:rgba(42,37,32,0.1);--shadow:0 2px 12px rgba(42,37,32,0.08);
+  --r:12px;--rl:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:var(--cream);}
+body{font-family:'DM Sans',sans-serif;color:var(--text);max-width:430px;margin:0 auto;}
+
+/* NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom,0);}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 7px;cursor:pointer;color:var(--text3);font-size:9px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;border:none;background:none;transition:color .15s;}
+.nav-btn.active{color:var(--green);}
+.nav-icon{font-size:19px;line-height:1;}
+
+/* SCREENS */
+.screen{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:calc(100% - 56px);overflow-y:auto;padding:0 0 24px;display:none;background:var(--cream);}
+.screen.active{display:block;}
+
+/* EDIT TOGGLE */
+.edit-toggle-bar{display:flex;align-items:center;justify-content:flex-end;padding:8px 20px 0;}
+.edit-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:500;color:var(--text3);background:none;border:1px solid var(--border);border-radius:20px;padding:5px 11px;font-family:'DM Sans',sans-serif;}
+.edit-toggle.active{color:var(--amber);border-color:var(--amber);background:var(--amber-light);}
+.toggle-dot{width:5px;height:5px;border-radius:50%;background:var(--cream3);}
+.edit-toggle.active .toggle-dot{background:var(--amber);}
+
+/* HOME */
+.home-header{padding:44px 20px 20px;background:var(--green);position:relative;overflow:hidden;}
+.home-header::after{content:'';position:absolute;bottom:-30px;left:-20px;right:-20px;height:60px;background:var(--cream);border-radius:50% 50% 0 0/30px 30px 0 0;}
+.home-greeting{font-size:12px;color:rgba(255,255,255,.7);margin-bottom:3px;letter-spacing:.04em;}
+.home-title{font-family:'Playfair Display',serif;font-size:26px;color:#fff;font-weight:500;line-height:1.2;}
+.week-badge-home{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 11px;font-size:12px;color:rgba(255,255,255,.9);font-weight:500;}
+.home-body{padding:32px 20px 0;}
+.section-label{font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:9px;}
+
+/* PLAN WINDOW CARD */
+.plan-window-card{background:#fff;border-radius:var(--rl);border:1px solid var(--border);padding:13px 15px;box-shadow:var(--shadow);margin-bottom:14px;}
+.pw-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:11px;}
+.pw-title{font-size:13px;font-weight:500;color:var(--text);}
+.pw-range{font-size:12px;color:var(--text3);margin-top:1px;}
+.pw-edit-btn{font-size:12px;font-weight:500;color:var(--amber);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.pw-days-row{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.pw-days-row::-webkit-scrollbar{display:none;}
+.pw-day-pill{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 9px;border-radius:10px;border:1px solid var(--border);background:var(--cream);cursor:pointer;min-width:42px;}
+.pw-day-pill.today{border-color:var(--green);background:var(--green-light);}
+.pw-day-pill.weekend{background:var(--cream2);}
+.pw-day-pill.today .pw-pill-dow,.pw-day-pill.today .pw-pill-num{color:var(--green);}
+.pw-pill-dow{font-size:9px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
+.pw-pill-num{font-size:14px;font-weight:500;color:var(--text2);}
+.pw-pill-dots{display:flex;gap:2px;}
+.pw-dot{width:4px;height:4px;border-radius:50%;}
+.pw-pill-out{font-size:9px;color:var(--text3);font-style:italic;}
+
+/* TODAY CARD */
+.today-card{background:#fff;border-radius:var(--rl);border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow);}
+.today-day-label{padding:13px 15px 0;font-size:13px;font-weight:500;color:var(--text2);}
+.meal-row{display:flex;align-items:center;gap:10px;padding:10px 15px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s;}
+.meal-row:last-child{border-bottom:none;}
+.meal-row:active{background:var(--cream);}
+.meal-type-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.meal-row-content{flex:1;min-width:0;}
+.meal-row-type{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;}
+.meal-row-name{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
+.meal-row-tag{font-size:10px;font-weight:500;padding:2px 6px;border-radius:10px;flex-shrink:0;}
+.tag-prepped{background:var(--green-light);color:var(--green);}
+.tag-cook{background:var(--amber-light);color:var(--amber);}
+.tag-salmon{background:var(--red-light);color:var(--red);}
+.tag-chicken{background:var(--amber-light);color:var(--amber);}
+.tag-shrimp{background:var(--blue-light);color:var(--blue);}
+.tag-custom{background:var(--teal-light);color:var(--teal);}
+.tag-out{background:var(--cream2);color:var(--text3);}
+.open-icon,.edit-icon{font-size:13px;color:var(--text3);flex-shrink:0;}
+.edit-icon{color:var(--amber);}
+.cook-icon{font-size:14px;color:var(--green);flex-shrink:0;}
+
+/* WEEK SWITCHER */
+.week-switcher{margin-top:14px;background:#fff;border-radius:var(--rl);border:1px solid var(--border);padding:13px 15px;box-shadow:var(--shadow);}
+.ws-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
+.ws-title-wrap{flex:1;}
+.ws-title{font-size:13px;font-weight:500;color:var(--text);}
+.ws-sub{font-size:12px;color:var(--text3);margin-top:2px;}
+.ws-title-input{font-size:13px;font-weight:500;color:var(--text);border:none;border-bottom:1px solid var(--amber);background:transparent;font-family:'DM Sans',sans-serif;width:100%;outline:none;padding:2px 0;}
+.ws-sub-input{font-size:12px;color:var(--text2);border:none;border-bottom:1px dashed var(--cream3);background:transparent;font-family:'DM Sans',sans-serif;width:100%;outline:none;padding:2px 0;margin-top:3px;}
+.ws-next-btn{background:var(--green);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;flex-shrink:0;margin-left:10px;}
+.week-dots{display:flex;gap:5px;}
+.week-pip{width:7px;height:7px;border-radius:50%;background:var(--cream3);transition:background .2s;}
+.week-pip.active{background:var(--green);}
+.prep-reminder{margin-top:12px;background:var(--purple-light);border-radius:var(--r);padding:10px 13px;display:none;gap:9px;align-items:flex-start;}
+.prep-reminder.show{display:flex;}
+.prep-text{font-size:13px;color:var(--purple);line-height:1.4;}
+.prep-text strong{font-weight:500;}
+
+/* DATE EDITOR */
+.date-editor{background:#fff;border-radius:var(--rl);border:1px solid var(--amber);padding:13px 15px;box-shadow:var(--shadow);margin-bottom:14px;}
+.de-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:11px;}
+.de-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.de-label{font-size:12px;color:var(--text3);width:60px;flex-shrink:0;}
+.de-input{flex:1;font-size:13px;color:var(--text);border:1px solid var(--border);border-radius:var(--r);padding:7px 10px;font-family:'DM Sans',sans-serif;background:#fff;outline:none;}
+.de-input:focus{border-color:var(--green);}
+.de-actions{display:flex;gap:8px;margin-top:4px;}
+.de-btn{flex:1;padding:9px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);}
+.de-btn.primary{background:var(--green);color:#fff;border-color:var(--green);}
+.de-btn.secondary{background:#fff;color:var(--text2);}
+
+/* PLAN SCREEN (list + calendar toggle) */
+.plan-header{padding:44px 20px 8px;}
+.plan-header-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--text);}
+.plan-header-sub{font-size:13px;color:var(--text3);margin-top:3px;}
+.view-toggle{display:flex;gap:6px;padding:10px 20px 4px;}
+.vt-btn{flex:1;padding:8px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:#fff;color:var(--text2);transition:all .15s;}
+.vt-btn.active{background:var(--green);color:#fff;border-color:var(--green);}
+
+/* LIST VIEW */
+.day-tabs{display:flex;gap:5px;padding:10px 20px 12px;overflow-x:auto;scrollbar-width:none;}
+.day-tabs::-webkit-scrollbar{display:none;}
+.day-tab{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 11px;border-radius:var(--r);border:1px solid var(--border);background:#fff;cursor:pointer;transition:all .15s;min-width:48px;}
+.day-tab.active{background:var(--green);border-color:var(--green);}
+.day-tab.is-today:not(.active){border-color:var(--green);}
+.day-tab.is-weekend{background:var(--cream2);}
+.day-tab.active .day-tab-dow,.day-tab.active .day-tab-date{color:rgba(255,255,255,.9);}
+.day-tab-dow{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;}
+.day-tab.is-today:not(.active) .day-tab-dow{color:var(--green);}
+.day-tab-date{font-size:15px;font-weight:500;color:var(--text);}
+.day-detail{padding:0 20px;}
+.day-detail-card{background:#fff;border-radius:var(--rl);border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow);}
+.recipe-link-row{display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid var(--border);cursor:pointer;text-decoration:none;transition:background .1s;}
+.recipe-link-row:last-child{border-bottom:none;}
+.recipe-link-row:active{background:var(--cream);}
+.rr-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.b-icon{background:var(--cream2);}
+.l-icon-p{background:var(--green-light);}
+.l-icon-c{background:var(--amber-light);}
+.d-icon-c{background:var(--amber-light);}
+.d-icon-s{background:var(--red-light);}
+.d-icon-sh{background:var(--blue-light);}
+.d-icon-cu{background:var(--teal-light);}
+.out-icon{background:var(--cream2);}
+.rr-body{flex:1;min-width:0;}
+.rr-label{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;}
+.rr-name{font-size:13px;color:var(--text);margin-top:1px;line-height:1.3;}
+.rr-meta{font-size:11px;color:var(--text3);margin-top:2px;}
+.rr-arrow{font-size:13px;color:var(--text3);flex-shrink:0;}
+.prep-night-banner{margin:10px 0 0;background:var(--purple-light);border-radius:var(--r);padding:9px 13px;font-size:13px;color:var(--purple);line-height:1.4;}
+.prep-night-banner strong{font-weight:500;}
+.edit-meal-row{display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid var(--border);background:var(--amber-light);}
+.edit-meal-row:last-child{border-bottom:none;}
+.edit-rr-label{font-size:10px;font-weight:500;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.edit-save-btn{background:var(--amber);color:#fff;border:none;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;flex-shrink:0;}
+.no-plan-msg{padding:30px 20px;text-align:center;font-size:13px;color:var(--text3);line-height:1.6;}
+
+/* CALENDAR VIEW */
+.cal-wrap{padding:0 20px;}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 2px;}
+.cal-month{font-family:'Playfair Display',serif;font-size:17px;font-weight:500;color:var(--text);}
+.cal-nav-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--text2);font-size:13px;font-family:'DM Sans',sans-serif;}
+.cal-dow-row{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px;}
+.cal-dow{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;text-align:center;padding:3px 0;}
+.cal-dow.weekend-col{color:var(--amber);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-cell{border-radius:8px;padding:5px 4px;min-height:56px;background:#fff;border:1px solid var(--border);position:relative;cursor:pointer;transition:border-color .12s;}
+.cal-cell:active{background:var(--cream);}
+.cal-cell.empty{background:transparent;border-color:transparent;cursor:default;}
+.cal-cell.today{border:1.5px solid var(--green);}
+.cal-cell.in-plan{background:#fff;}
+.cal-cell.weekend-cell{background:var(--cream2);}
+.cal-cell.out-day{opacity:.6;}
+.cal-cell.active-cell{border:1.5px solid var(--amber);}
+.cal-num{font-size:11px;font-weight:500;color:var(--text3);margin-bottom:3px;}
+.cal-cell.today .cal-num{color:var(--green);}
+.cal-dots{display:flex;flex-direction:column;gap:2px;}
+.cal-dot-row{display:flex;gap:2px;align-items:center;}
+.cal-dot{width:4px;height:4px;border-radius:50%;}
+.cal-meal-name{font-size:8px;color:var(--text3);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:2px;}
+.cal-out-label{font-size:8px;color:var(--text3);font-style:italic;margin-top:2px;}
+.cal-detail-panel{background:var(--cream);border-top:1px solid var(--border);padding:14px 20px;display:none;margin-top:10px;}
+.cal-detail-panel.show{display:block;}
+.cal-detail-date{font-size:12px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;}
+
+/* GROCERY */
+.grocery-header{padding:44px 20px 8px;}
+.grocery-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--text);}
+.grocery-sub{font-size:13px;color:var(--text3);margin-top:3px;}
+.grocery-actions{display:flex;gap:7px;padding:11px 20px 9px;}
+.g-btn{flex:1;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:8px 12px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;}
+.g-btn:active{background:var(--cream2);}
+.g-btn.primary{background:var(--green);color:#fff;border-color:var(--green);}
+.grocery-section{padding:0 20px 13px;}
+.grocery-section-hd{font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;padding:0 2px;}
+.grocery-list{background:#fff;border-radius:var(--rl);border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow);}
+.grocery-item{display:flex;align-items:flex-start;gap:11px;padding:11px 15px;border-bottom:1px solid var(--border);}
+.grocery-item:last-child{border-bottom:none;}
+.grocery-item-cz{display:flex;align-items:flex-start;gap:11px;flex:1;cursor:pointer;}
+.grocery-item-cz:active{opacity:.7;}
+.grocery-check{width:19px;height:19px;border-radius:6px;border:1.5px solid var(--cream3);background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:1px;}
+.grocery-check.checked{background:var(--green);border-color:var(--green);}
+.check-mark{color:#fff;font-size:11px;opacity:0;transition:opacity .1s;}
+.grocery-check.checked .check-mark{opacity:1;}
+.grocery-item.checked-item .grocery-item-text{color:var(--text3);text-decoration:line-through;}
+.grocery-item-tw{flex:1;}
+.grocery-item-text{font-size:14px;color:var(--text);line-height:1.3;}
+.grocery-item-note{font-size:11px;color:var(--text3);margin-top:2px;line-height:1.3;}
+.grocery-item-name-input,.grocery-item-note-input{width:100%;border:none;background:transparent;font-family:'DM Sans',sans-serif;outline:none;}
+.grocery-item-name-input{font-size:14px;color:var(--text);border-bottom:1px solid var(--amber);padding:1px 0;}
+.grocery-item-note-input{font-size:11px;color:var(--text2);border-bottom:1px dashed var(--cream3);padding:2px 0;margin-top:3px;}
+.delete-item-btn{font-size:15px;color:var(--text3);cursor:pointer;flex-shrink:0;background:none;border:none;margin-top:1px;}
+.delete-item-btn:active{color:var(--red);}
+.add-item-row{display:flex;gap:7px;padding:9px 15px;border-top:1px solid var(--border);background:var(--cream);}
+.add-item-input{flex:1;font-size:13px;color:var(--text);border:none;border-bottom:1px solid var(--amber);background:transparent;font-family:'DM Sans',sans-serif;outline:none;padding:3px 0;}
+.add-item-submit{background:var(--amber);color:#fff;border:none;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.progress-bar-wrap{margin:0 20px 5px;background:var(--cream2);border-radius:10px;height:5px;overflow:hidden;}
+.progress-bar{height:100%;background:var(--green);border-radius:10px;transition:width .3s;}
+.progress-label{padding:0 20px 9px;font-size:12px;color:var(--text3);}
+.progress-label span{color:var(--green);font-weight:500;}
+
+/* RECIPES SCREEN */
+.recipes-header{padding:44px 20px 8px;}
+.recipes-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--text);}
+.recipes-sub{font-size:13px;color:var(--text3);margin-top:3px;}
+.recipes-filter-row{display:flex;gap:6px;padding:10px 20px 6px;overflow-x:auto;scrollbar-width:none;}
+.recipes-filter-row::-webkit-scrollbar{display:none;}
+.filter-pill{flex-shrink:0;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.filter-pill.active{background:var(--green);color:#fff;border-color:var(--green);}
+.add-recipe-btn{margin:0 20px 12px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:none;border-radius:var(--rl);padding:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;width:calc(100% - 40px);}
+.recipe-cards{padding:0 20px;}
+.recipe-card{background:#fff;border-radius:var(--rl);border:1px solid var(--border);padding:13px 15px;margin-bottom:10px;box-shadow:var(--shadow);}
+.rc-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.rc-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.rc-body{flex:1;min-width:0;}
+.rc-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.3;}
+.rc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.rc-tag{font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;}
+.rc-meta{font-size:12px;color:var(--text3);margin-top:5px;line-height:1.4;}
+.rc-actions{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.rc-link{flex:1;text-align:center;font-size:12px;font-weight:500;color:var(--blue);background:var(--blue-light);border:none;border-radius:8px;padding:7px;cursor:pointer;text-decoration:none;display:block;font-family:'DM Sans',sans-serif;}
+.rc-cook{flex:1;text-align:center;font-size:12px;font-weight:500;color:var(--green);background:var(--green-light);border:none;border-radius:8px;padding:7px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.rc-delete{font-size:12px;font-weight:500;color:var(--text3);background:var(--cream2);border:none;border-radius:8px;padding:7px 12px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+/* ADD RECIPE FORM */
+.add-recipe-form{background:#fff;border-radius:var(--rl);border:1px solid var(--amber);padding:14px 15px;margin:0 20px 14px;box-shadow:var(--shadow);}
+.arf-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:12px;}
+.arf-row{margin-bottom:10px;}
+.arf-label{font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.arf-input,.arf-select,.arf-textarea{width:100%;font-size:13px;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'DM Sans',sans-serif;background:#fff;outline:none;}
+.arf-input:focus,.arf-select:focus{border-color:var(--green);}
+.arf-row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.arf-actions{display:flex;gap:8px;margin-top:4px;}
+.arf-btn{flex:1;padding:9px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);}
+.arf-btn.primary{background:var(--green);color:#fff;border-color:var(--green);}
+.arf-btn.secondary{background:#fff;color:var(--text2);}
+.arf-note{font-size:11px;color:var(--text3);margin-top:8px;line-height:1.5;padding:8px 10px;background:var(--teal-light);border-radius:8px;color:var(--teal);}
+
+/* MODAL (swap) */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(42,37,32,.4);z-index:200;display:flex;align-items:flex-end;justify-content:center;}
+.modal-overlay.hidden{display:none;}
+.modal{background:#fff;border-radius:var(--rl) var(--rl) 0 0;padding:18px;width:100%;max-width:430px;max-height:80vh;overflow-y:auto;}
+.modal-handle{width:34px;height:4px;background:var(--cream3);border-radius:2px;margin:0 auto 14px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:500;color:var(--text);margin-bottom:12px;}
+.modal-option{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.modal-option:last-child{border-bottom:none;}
+.modal-option:active{opacity:.7;}
+.mo-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.mo-name{font-size:13px;color:var(--text);}
+.mo-meta{font-size:11px;color:var(--text3);margin-top:1px;}
+.mo-check{font-size:13px;color:var(--green);margin-left:auto;opacity:0;}
+.mo-check.visible{opacity:1;}
+.mo-custom-badge{font-size:9px;font-weight:500;background:var(--teal-light);color:var(--teal);padding:1px 5px;border-radius:6px;margin-left:5px;}
+.modal-cancel{width:100%;padding:11px;background:var(--cream2);border:none;border-radius:var(--r);font-size:14px;font-weight:500;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:12px;}
+
+/* COOK MODE */
+.cook-overlay{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100%;background:var(--cream);z-index:300;overflow-y:auto;display:none;}
+.cook-overlay.show{display:block;}
+.cook-header{position:sticky;top:0;background:var(--cream);padding:16px 20px 12px;display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);z-index:2;}
+.cook-close-btn{background:#fff;border:1px solid var(--border);border-radius:50%;width:32px;height:32px;flex-shrink:0;font-size:15px;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.cook-header-body{flex:1;min-width:0;}
+.cook-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;color:var(--text);line-height:1.25;}
+.cook-source{font-size:11px;color:var(--text3);margin-top:3px;}
+.cook-meta-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.cook-meta-pill{font-size:10px;font-weight:500;padding:3px 8px;border-radius:10px;background:var(--cream2);color:var(--text2);}
+.cook-adapt-note{margin:12px 20px 0;background:var(--teal-light);color:var(--teal);border-radius:var(--r);padding:9px 12px;font-size:12px;line-height:1.5;}
+.cook-body{padding:16px 20px 30px;}
+.cook-section-title{font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 9px;}
+.cook-section-title:first-child{margin-top:0;}
+.cook-ing-list{background:#fff;border-radius:var(--rl);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;}
+.cook-ing-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;}
+.cook-ing-row:last-child{border-bottom:none;}
+.cook-ing-check{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--cream3);background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.cook-ing-check.checked{background:var(--green);border-color:var(--green);}
+.cook-ing-check .check-mark{color:#fff;font-size:10px;opacity:0;}
+.cook-ing-check.checked .check-mark{opacity:1;}
+.cook-ing-amt{font-size:13px;font-weight:500;color:var(--text2);width:64px;flex-shrink:0;}
+.cook-ing-name{font-size:13px;color:var(--text);flex:1;}
+.cook-ing-row.done .cook-ing-name{color:var(--text3);text-decoration:line-through;}
+.cook-steps{display:flex;flex-direction:column;gap:9px;}
+.cook-step{background:#fff;border-radius:var(--rl);border:1px solid var(--border);box-shadow:var(--shadow);padding:13px 14px;display:flex;gap:11px;cursor:pointer;}
+.cook-step-num{width:24px;height:24px;border-radius:50%;background:var(--green-light);color:var(--green);font-size:12px;font-weight:500;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.cook-step.done .cook-step-num{background:var(--green);color:#fff;}
+.cook-step-body{flex:1;min-width:0;}
+.cook-step-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.cook-step.done .cook-step-title{color:var(--text3);text-decoration:line-through;}
+.cook-step-content{font-size:12.5px;color:var(--text2);line-height:1.5;}
+.cook-step-timer{display:inline-block;margin-top:6px;font-size:11px;font-weight:500;color:var(--amber);background:var(--amber-light);padding:2px 8px;border-radius:10px;}
+.cook-original-link{display:block;text-align:center;margin-top:20px;font-size:12px;font-weight:500;color:var(--blue);text-decoration:none;padding:10px;}
+</style>
+<style>
+:root{--cream:#f7f7fa;--cream2:#ededf3;--cream3:#cbcbd7;--green:#595477;--green-light:#e9e5f1;--amber:#655c78;--amber-light:#eeebf3;--text:#303546;--text2:#545b6d;--text3:#62687a;--border:#dcdde5;--shadow:0 4px 0 #30354610;--r:18px;--rl:25px;--sun:#e3ddec;--tomato:#595477;--lilac:#e9e5f1}
+html,body{background:var(--cream);font-size:16px}body{max-width:1120px;font-family:'DM Sans',system-ui,sans-serif}button,input,select,textarea{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:4px}button,a{transition:background .18s,transform .18s}button:active{transform:translateY(1px)}input,textarea,select{max-width:100%;font-size:16px}textarea{resize:vertical}a{color:var(--green)}
+.screen{max-width:1120px;height:calc(100dvh - 82px - env(safe-area-inset-bottom));padding-bottom:40px}.bottom-nav{max-width:1120px;min-height:82px;border-top:2px solid var(--text);padding:5px 12px calc(5px + env(safe-area-inset-bottom));background:var(--cream)}.nav-btn{font-size:11px;color:var(--text2);gap:5px;border-radius:18px;margin:2px;letter-spacing:0;text-transform:none}.nav-btn.active{background:var(--green-light);color:var(--green)}.nav-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}.home-header{background:var(--sun);padding:34px 25px 46px;color:var(--text);border-bottom:2px solid var(--text)}.home-header:after{display:none}.home-greeting{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}.home-title{color:var(--text);font-family:system-ui,sans-serif;font-size:clamp(38px,7vw,64px);letter-spacing:-.05em;font-weight:800;line-height:1.04;margin-top:16px;max-width:650px}.home-title em{font-style:normal;color:var(--tomato)}.week-badge-home{color:var(--text);background:#fff8;display:none}.home-body{padding:24px}.edit-toggle-bar{padding:16px 24px 0}.edit-toggle{font-size:13px;min-height:44px}.section-label{font-size:12px;color:var(--text2)}.week-switcher{display:none}.home-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.k-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--text);border-radius:14px;padding:11px 17px;font-weight:700;color:var(--text);background:#fff;text-decoration:none;min-height:46px}.k-button.primary{background:var(--green);border-color:var(--green);color:white}.k-button.sun{background:var(--sun)}.k-button.small{padding:8px 12px;font-size:14px}.k-button.danger{color:#a32920}.k-note{color:var(--text2);line-height:1.6;font-size:14px}.k-eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--green)}.k-panel{margin:20px 24px;padding:23px;background:#fff;border:1.5px solid var(--text);border-radius:var(--rl);box-shadow:var(--shadow)}.k-panel h2{font-size:24px;letter-spacing:-.04em;margin:8px 0 12px}.k-panel p{line-height:1.6}.k-inline{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.k-stat-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}.k-stat{padding:18px;border-radius:20px;background:var(--lilac);border:1px solid var(--text)}.k-stat:nth-child(2){background:var(--green-light)}.k-stat strong{display:block;font-size:18px;letter-spacing:-.03em}.k-stat span{display:block;font-size:13px;line-height:1.5;margin-top:5px}
+.plan-header,.recipes-header,.grocery-header,.k-page-header{padding:30px 24px 22px;background:var(--lilac);border-bottom:1.5px solid var(--text)}.recipes-header{background:var(--green-light)}.grocery-header{background:#eeebf3}.plan-header-title,.recipes-title,.grocery-title,.k-page-header h1{font-family:system-ui,sans-serif;font-size:38px;letter-spacing:-.05em;font-weight:800}.plan-header-sub,.recipes-sub,.grocery-sub{font-size:14px;line-height:1.6;color:var(--text2);margin-top:8px}.pw-title,.ws-title,.today-day-label{font-size:16px}.pw-range{font-size:14px}.pw-day-pill{min-width:49px;min-height:65px}.pw-pill-dow{font-size:11px}.pw-pill-num{font-size:17px}.pw-edit-btn{min-width:44px}.today-card,.plan-window-card,.recipe-card,.day-card,.grocery-section{border:1px solid var(--border);box-shadow:var(--shadow)}.meal-row{padding:16px;min-height:78px}.meal-row-type{font-size:11px}.meal-row-name{font-size:16px;white-space:normal;line-height:1.4}.meal-row-tag{font-size:11px}.day-tabs{padding:15px 24px}.day-detail{padding:0 24px}.day-tab{min-width:52px;min-height:62px}.day-tab-dow{font-size:12px}.day-tab-num{font-size:19px}.view-toggle{margin:16px 24px}.vt-btn{font-size:14px}.prep-reminder{font-size:14px;padding:17px;background:var(--lilac)}.prep-text{font-size:14px}.recipes-filter-row{padding:16px 24px;gap:8px}.filter-pill{font-size:14px;padding:8px 16px;min-height:44px}.recipe-cards{display:grid;gap:16px;padding:0 24px 30px}.recipe-card{margin:0;padding:22px;background:#fff;border:1.5px solid var(--text);border-radius:24px;position:relative;overflow:hidden}.recipe-card:before{content:'';display:block;width:44px;height:7px;background:var(--sun);border-radius:20px;margin-bottom:16px}.recipe-card:nth-child(3n+2):before{background:#b3a8c9}.recipe-card:nth-child(3n+3):before{background:#b0b7c7}.rc-icon{display:none}.rc-name{font-size:21px;font-weight:700;line-height:1.3;letter-spacing:-.04em}.rc-meta{font-size:13px;line-height:1.6;margin-top:10px}.rc-tag{font-size:12px}.rc-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}.rc-cook{font-size:14px;background:var(--green);color:white;padding:10px 15px;border-radius:13px}.rc-link,.rc-delete{font-size:13px;min-height:44px;display:inline-flex;align-items:center}.add-recipe-btn{margin:0 24px 20px;width:calc(100% - 48px);font-size:15px}.k-search{padding:0 24px 12px}.k-search input{width:100%;padding:14px 18px;border:1.5px solid var(--text);border-radius:15px;background:white}.grocery-sub,.grocery-item-name{font-size:15px}.grocery-item-note{font-size:13px}.grocery-item{min-height:62px}.grocery-section-title{font-size:14px}.g-btn{font-size:13px}.progress-label{font-size:14px}.grocery-actions .g-btn.primary{display:none}.modal{max-width:700px;padding:24px}.modal-title{font-size:25px}.mo-name{font-size:16px}.mo-meta{font-size:13px}.modal-option{min-height:64px}
+.cook-overlay{max-width:1000px;background:var(--cream);height:100dvh}.cook-header{padding:20px 24px;background:var(--cream);border-bottom:1.5px solid var(--text)}.cook-close-btn{height:46px;width:46px;font-size:22px}.cook-title{font-family:system-ui,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.04em}.cook-source{font-size:14px;line-height:1.5}.cook-meta-pill{font-size:12px}.cook-adapt-note{font-size:15px;padding:17px;margin:20px 24px;background:var(--green-light);color:var(--green)}.cook-body{padding:6px 24px 48px}.cook-section-title{font-size:13px;margin-top:26px}.cook-ing-row{min-height:65px;padding:15px;text-align:left;width:100%;background:#fff;color:var(--text);border:0;border-bottom:1px solid var(--border)}.cook-ing-amt{font-size:15px;width:85px}.cook-ing-name{font-size:16px;line-height:1.5}.cook-ing-check{width:24px;height:24px}.cook-step{padding:20px;cursor:default;align-items:flex-start}.cook-step-num{width:32px;height:32px;font-size:15px}.cook-step-title{font-size:19px;font-weight:700;line-height:1.4}.cook-step-content{font-size:17px;line-height:1.7;margin:8px 0 14px}.cook-step.done{background:#efedf5}.cook-step-timer{font-size:15px;margin:0;padding:0;background:none;color:var(--green)}.k-timer-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.k-timer-clock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;min-width:86px}.k-timer-row.complete{background:var(--sun);padding:10px;border-radius:14px}.k-cook-toolbar{padding:16px 24px;background:#fff;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)}.k-progress{font-size:14px;font-weight:600;flex:1}.k-banner{margin:16px 24px;padding:14px;border-radius:14px;background:var(--lilac);line-height:1.5}.k-form{display:grid;gap:18px}.k-form label{display:grid;gap:8px;font-size:14px;font-weight:700}.k-form input,.k-form textarea,.k-form select{width:100%;padding:13px;border:1px solid #9b9e8e;border-radius:12px;background:white;color:var(--text);font-weight:400}.k-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.k-list{display:grid;gap:10px;list-style:none;padding:0;margin-top:16px}.k-list li{padding:15px;background:var(--cream);border-radius:14px;line-height:1.5;overflow-wrap:anywhere}.k-list li .k-inline{margin-top:10px}.k-status{font-size:14px;line-height:1.6;color:var(--green);min-height:24px}.k-error{color:#a32920}.k-request{border-left:5px solid var(--sun)}.k-empty{padding:28px;text-align:center;color:var(--text2)}.k-toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);padding:13px 22px;border:1px solid var(--text);border-radius:14px;background:var(--sun);z-index:500;max-width:90%;font-size:14px;box-shadow:var(--shadow)}.k-toast:empty{display:none}.k-dialog{width:min(700px,calc(100% - 24px));max-height:90dvh;border:1.5px solid var(--text);border-radius:24px;padding:24px;background:var(--cream);margin:auto;color:var(--text)}.k-dialog::backdrop{background:#17241c80}.k-dialog h2{font-size:28px;letter-spacing:-.04em;margin-bottom:12px}.k-dialog form{margin-top:20px}.k-dialog-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.k-dialog .k-note{margin-top:10px}.k-plan-preview{max-height:40vh;overflow:auto;margin-top:18px}.k-plan-preview article{padding:14px 0;border-top:1px solid var(--border);line-height:1.6}.k-plan-preview strong{display:block}.k-checkbox{display:flex!important;align-items:center;gap:10px}.k-checkbox input{width:22px!important;height:22px}.k-section{padding:24px}.k-pill{display:inline-block;padding:5px 10px;border-radius:20px;background:var(--green-light);font-size:12px}.k-check-note{margin-top:10px;color:var(--text2);font-size:13px;line-height:1.6}
+@media(min-width:700px){.screen{padding-bottom:60px}.home-header{padding:45px 40px}.home-body{padding:30px 40px;max-width:850px}.recipe-cards{grid-template-columns:1fr 1fr;padding:0 40px 40px}.recipes-header,.plan-header,.grocery-header,.k-page-header{padding:40px}.k-panel{margin:24px 40px}.k-search{padding:0 40px 16px}.recipes-filter-row{padding:20px 40px}.k-cook-columns{display:grid;grid-template-columns:330px 1fr;gap:24px}.cook-body{padding:10px 28px 60px}.cook-title{font-size:32px}.cook-header{padding:24px 28px}.k-stat-strip{max-width:650px}.k-panel{max-width:1000px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+.k-progress{flex-basis:100%;line-height:1.5}.k-cook-toolbar{align-items:flex-start}.k-cook-toolbar .k-button{flex:1}.recipe-card[hidden]{display:none!important}.grocery-item-name{overflow-wrap:anywhere}
+
+/* Personal utility layout: muted lavender, slate, and concise headings. */
+:root{--blue:#535f82;--blue-light:#e9edf6;--purple:#62567b;--purple-light:#eeebf4;--teal:#4c626b;--teal-light:#e9eff1;--red:#89505a;--red-light:#f4eaed;--shadow:0 2px 8px #30354606}
+.home-greeting{display:none}.home-header{padding:28px 24px;background:#e9e5f1;border-bottom:1px solid var(--border)}.home-title{font-size:36px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.04em}.home-actions{margin-top:20px}.home-body{padding-top:20px}.bottom-nav{border-top:1px solid var(--border)}.recipe-card,.k-panel{border:1px solid #d4d3df;box-shadow:none}.recipe-card:before{display:none}.k-panel h2{font-size:23px}.plan-header,.recipes-header,.grocery-header,.k-page-header{background:#eeebf4;border-bottom:1px solid var(--border)}.plan-header-title,.recipes-title,.grocery-title,.k-page-header h1{font-size:34px;font-weight:700}.k-button{border-color:#c5c4d2}.k-button.sun{background:var(--green-light)}.cook-header{border-bottom:1px solid var(--border)}.k-toast{background:#e9e5f1}.rc-tag{color:var(--text)!important}.k-dialog{border-color:var(--border)}
+@media(min-width:700px){.home-header{padding:32px 40px}.home-title{font-size:40px}}
+.rc-tag{background:var(--cream2)!important}
+
+/* Stronger lavender and slate surfaces, with a quieter cooking workspace. */
+:root{--cream:#f0edf6;--cream2:#e3dcec;--border:#cfc8df;--green:#58456f;--green-light:#ded2ed;--lilac:#d8c9e9}
+.home-header,.recipes-header,.k-page-header{background:#d6c5e9}
+.plan-header,.grocery-header{background:#d2dbe8}
+.plan-window-card{background:#e1d6ef;border-color:#c3b2d8}
+.today-card{background:#f6f2fb;border-color:#c9bddb}
+.today-day-label{background:#e1d6ef;padding:15px}
+.meal-row:nth-child(odd){background:#eee7f7}
+.meal-row:nth-child(even){background:#e8edf5}
+.bottom-nav{background:#41485f;border-top-color:#41485f}
+.bottom-nav .nav-btn{color:#f0edf6}
+.bottom-nav .nav-btn.active{background:#d8c7ec;color:#3e3352}
+.recipe-card{background:#e9e0f2;border-color:#c4b4d8}
+.recipe-card:nth-child(3n+2){background:#e1e7f1;border-color:#bcc8db}
+.recipe-card:nth-child(3n+3){background:#e5e0ed;border-color:#c7bed6}
+.k-panel{background:#e7dff0;border-color:#c6b7d8}
+.k-panel:nth-of-type(even){background:#e0e6f0;border-color:#bdc8db}
+.k-list li{background:#f6f3fa}
+.grocery-section-hd{background:#dad0e9;color:#40354f}
+.grocery-list{background:#f5f2f9}
+.cook-overlay{background:#f5f2f9}
+.cook-header{background:#ddd1ec}
+.k-cook-toolbar{background:#e8e1f1}
+.cook-ing-list,.cook-step{background:#faf8fd}
+.cook-step.done{background:#e2daed}
+.k-dialog{background:#f2edf8}
+.k-pill,.rc-tag{background:#d5c6e5!important;color:#41344f!important}
+
+/* Explicit meal indicators; no color legend needed. */
+.k-meal-marker{display:inline-block;min-width:11px;font-size:11px;line-height:16px;font-weight:700;color:#41344f;text-align:center}
+.pw-pill-dots{gap:3px}.pw-day-pill{min-width:58px}
+.k-meal-key{font-size:12px;line-height:1.5;color:var(--text2);margin-top:12px}
+.k-cal-meal{display:inline-block;flex-shrink:0;width:11px;font-size:10px;line-height:14px;font-weight:700;color:#41344f}
+
+/* Meal colors identify breakfast/lunch/dinner consistently, not protein types. */
+.k-meal-breakfast{--meal-ink:#845018;--meal-fill:#f5e4c8;color:var(--meal-ink)}
+.k-meal-lunch{--meal-ink:#286052;--meal-fill:#dcece5;color:var(--meal-ink)}
+.k-meal-dinner{--meal-ink:#674587;--meal-fill:#e7dcf2;color:var(--meal-ink)}
+.k-meal-marker,.k-cal-meal{color:var(--meal-ink);background:var(--meal-fill);border-radius:5px;text-align:center}
+.k-meal-marker{min-width:15px;line-height:19px}
+.k-cal-meal{width:13px;line-height:16px}
+.pw-day-pill{min-width:68px}.k-meal-key span{font-weight:600}
+
+.rc-servings{font-size:14px;line-height:1.5;font-weight:700;color:var(--green);margin:7px 0 12px}
+.cook-meta-row{font-size:16px;font-weight:700;color:var(--green);line-height:1.5}
+.k-servings-form{padding:16px 24px;display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;background:#f0eaf6;border-bottom:1px solid var(--border)}
+.k-servings-form label{font-size:14px;font-weight:700}.k-servings-form input{width:100%;padding:11px;border:1px solid #aaa1b7;border-radius:10px;background:#fff;color:var(--text)}
+.k-servings-form button,.k-servings-form p{grid-column:1/-1}
+@media(min-width:700px){.k-servings-form{grid-template-columns:auto 110px auto}.k-servings-form button{grid-column:auto}.k-servings-form p{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+
+<div id="screen-home" class="screen active">
+  <div class="home-header">
+    <div class="home-greeting" id="home-greeting">Good morning</div>
+    <div class="home-title">Let's plan<br>your meals.</div>
+    <div class="week-badge-home"><span style="width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block"></span> <span id="home-week-label">Week A</span></div>
+  </div>
+  <div class="edit-toggle-bar">
+    <button class="edit-toggle" id="edit-toggle-home" onclick="toggleEdit('home')"><div class="toggle-dot"></div> Edit</button>
+  </div>
+  <div class="home-body">
+    <div id="date-editor-home"></div>
+    <div class="section-label" style="display:flex;justify-content:space-between;align-items:center">
+      <span>Your plan</span>
+    </div>
+    <div id="plan-window-display"></div>
+    <div id="today-section"></div>
+    <div class="week-switcher">
+      <div class="ws-top">
+        <div class="ws-title-wrap" id="ws-title-wrap"></div>
+        <button class="ws-next-btn" onclick="advanceWeek()">Next →</button>
+      </div>
+      <div class="week-dots"><div class="week-pip" id="pip-0"></div><div class="week-pip" id="pip-1"></div><div class="week-pip" id="pip-2"></div></div>
+    </div>
+    <div class="prep-reminder" id="prep-reminder"><div style="font-size:15px;flex-shrink:0">🌙</div><div class="prep-text" id="prep-text"></div></div>
+  </div>
+</div>
+
+<div id="screen-plan" class="screen">
+  <div class="plan-header">
+    <div class="plan-header-title" id="plan-header-title">My plan</div>
+    <div class="plan-header-sub" id="plan-header-sub"></div>
+  </div>
+  <div class="edit-toggle-bar">
+    <button class="edit-toggle" id="edit-toggle-plan" onclick="toggleEdit('plan')"><div class="toggle-dot"></div> Edit</button>
+  </div>
+  <div class="view-toggle">
+    <button class="vt-btn active" id="vt-list" onclick="setPlanView('list')">List</button>
+    <button class="vt-btn" id="vt-cal" onclick="setPlanView('cal')">Calendar</button>
+  </div>
+  <div id="plan-list-view">
+    <div class="day-tabs" id="day-tabs"></div>
+    <div class="day-detail" id="day-detail"></div>
+  </div>
+  <div id="plan-cal-view" style="display:none;padding:10px 0 0;">
+    <div class="cal-wrap">
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="calChangeMonth(-1)">‹</button>
+        <div class="cal-month" id="cal-month-label"></div>
+        <button class="cal-nav-btn" onclick="calChangeMonth(1)">›</button>
+      </div>
+      <div class="cal-dow-row">
+        <div class="cal-dow weekend-col">Su</div><div class="cal-dow">Mo</div><div class="cal-dow">Tu</div>
+        <div class="cal-dow">We</div><div class="cal-dow">Th</div><div class="cal-dow">Fr</div><div class="cal-dow weekend-col">Sa</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div class="cal-detail-panel" id="cal-detail-panel">
+      <div class="cal-detail-date" id="cal-detail-date"></div>
+      <div id="cal-detail-content"></div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-grocery" class="screen">
+  <div class="grocery-header">
+    <div class="grocery-title">Groceries</div>
+    <div class="grocery-sub" id="grocery-sub"></div>
+  </div>
+  <div class="edit-toggle-bar">
+    <button class="edit-toggle" id="edit-toggle-grocery" onclick="toggleEdit('grocery')"><div class="toggle-dot"></div> Edit</button>
+  </div>
+  <div class="grocery-actions">
+    <button class="g-btn" onclick="resetGroceries()">Reset checks</button>
+    <button class="g-btn primary" onclick="advanceWeekFromGrocery()">Next week type</button>
+  </div>
+  <div class="progress-label"><span id="progress-text">0 of 0</span> items checked</div>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+  <div id="grocery-sections"></div>
+</div>
+
+<div id="screen-recipes" class="screen">
+  <div class="recipes-header">
+    <div class="recipes-title">Recipes</div>
+    <div class="recipes-sub">Your options pool — built-in + your own</div>
+  </div>
+  <div class="recipes-filter-row">
+    <button class="filter-pill active" onclick="setRecipeFilter('all')">All</button>
+    <button class="filter-pill" onclick="setRecipeFilter('breakfast')">Breakfast</button>
+    <button class="filter-pill" onclick="setRecipeFilter('lunch')">Lunch</button>
+    <button class="filter-pill" onclick="setRecipeFilter('dinner')">Dinner</button>
+    <button class="filter-pill" onclick="setRecipeFilter('custom')">My additions</button>
+  </div>
+  <div id="add-recipe-form-wrap"></div>
+  <button class="add-recipe-btn" onclick="toggleAddRecipeForm()">+ Add a recipe</button>
+  <div class="recipe-cards" id="recipe-cards"></div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showScreen('home')" id="nav-home"><div class="nav-icon">🏠</div><div>Home</div></button>
+  <button class="nav-btn" onclick="showScreen('plan')" id="nav-plan"><div class="nav-icon">📋</div><div>My plan</div></button>
+  <button class="nav-btn" onclick="showScreen('grocery')" id="nav-grocery"><div class="nav-icon">🛒</div><div>Shop</div></button>
+  <button class="nav-btn" onclick="showScreen('recipes')" id="nav-recipes"><div class="nav-icon">📖</div><div>Recipes</div></button>
+</nav>
+
+<div class="modal-overlay hidden" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-title">Swap meal</div>
+    <div id="modal-options"></div>
+    <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<div class="cook-overlay" id="cook-overlay">
+  <div class="cook-header">
+    <button class="cook-close-btn" onclick="closeCookMode()">✕</button>
+    <div class="cook-header-body">
+      <div class="cook-title" id="cook-title">Recipe</div>
+      <div class="cook-source" id="cook-source"></div>
+      <div class="cook-meta-row" id="cook-meta-row"></div>
+    </div>
+  </div>
+  <div class="cook-adapt-note" id="cook-adapt-note" style="display:none"></div>
+  <div class="cook-body">
+    <div class="cook-section-title">Ingredients — tap to check off</div>
+    <div class="cook-ing-list" id="cook-ing-list"></div>
+    <div class="cook-section-title">Steps</div>
+    <div class="cook-steps" id="cook-steps"></div>
+    <a class="cook-original-link" id="cook-original-link" href="#" target="_blank">Open original recipe online ↗</a>
+  </div>
+</div>
+
+<script>
+// ─── BUILT-IN MEALS (all screened against hard-nos: no peanut, cilantro, bell pepper,
+// olives, honey mustard, spicy ingredients; dressings are not vinegar-forward) ─────
+const BUILTIN_MEALS={
+  b4:{id:'b4',servings:1,name:'Blackberry Raspberry Parfait',protein:'~22g',fiber:'~7g',note:'Cold breakfast · 5 min',url:'#',type:'breakfast',ptype:'veg',prep:false,
+    ingredients:[{amt:'1 cup',name:'Greek yogurt'},{amt:'1/2 cup',name:'blackberries'},{amt:'1/2 cup',name:'raspberries'},{amt:'1/4 cup',name:'granola'},{amt:'1 tsp',name:'honey (optional drizzle)'}],
+    steps:[
+      {title:'Layer the base',content:'Spoon a third of the Greek yogurt into a jar or bowl.'},
+      {title:'Add berries',content:'Scatter a layer of blackberries and raspberries over the yogurt.'},
+      {title:'Repeat layers',content:'Repeat yogurt and berry layers until the jar is full, finishing with berries on top.'},
+      {title:'Finish',content:'Top with granola and a light drizzle of honey if you want extra sweetness. Eat right away or chill until morning.'}
+    ],
+    grocery:[{s:'Dairy & oats',i:'Greek yogurt',n:'2 1/4 cups total for two yogurt breakfasts and one jar of oats'},{s:'Produce',i:'Berries',n:'2 1/2 cups total; include blackberries and raspberries for yogurt breakfasts'},{s:'Pantry',i:'Granola',n:'1/2 cup total; choose peanut-free'}]},
+
+  b5:{id:'b5',servings:1,revision:'chia-v1',name:'Chia Overnight Oats',protein:'~15g',fiber:'',note:'Cold breakfast · 5 min · chia seeds',url:'https://www.laurafuentes.com/high-fiber-overnight-oats/',type:'breakfast',ptype:'veg',prep:false,
+    adapt:'Flaxseed replaced with extra chia seeds at your request. Uses 2 tablespoons of chia and no flaxseed.',
+    ingredients:[{amt:'1/2 cup',name:'rolled oats'},{amt:'1/2 cup',name:'milk of choice'},{amt:'1/4 cup',name:'Greek yogurt'},{amt:'2 tbsp',name:'chia seeds'},{amt:'1/4 tsp',name:'vanilla extract'},{amt:'to taste',name:'berries or fruit, for topping'}],
+    steps:[
+      {title:'Combine the base',content:'In a jar, combine oats, milk, Greek yogurt, chia seeds, and vanilla. Stir well until evenly mixed.'},
+      {title:'Chill',content:'Cover and refrigerate at least 4 hours, ideally overnight.',timerSeconds:14400},
+      {title:'Serve',content:'Stir again in the morning, adding a splash of milk if too thick, and top with berries or fruit of choice. Eat cold, or warm 30 seconds in the microwave if you prefer it that way.'}
+    ],
+    grocery:[{s:'Dairy & oats',i:'Rolled oats',n:'1/2 cup'},{s:'Dairy & oats',i:'Greek yogurt',n:'2 1/4 cups total across breakfasts'},{s:'Dairy & oats',i:'Milk of choice',n:'1/2 cup plus a splash if needed'},{s:'Pantry',i:'Chia seeds',n:'2 tbsp'},{s:'Pantry',i:'Vanilla extract',n:'1/4 tsp'},{s:'Produce',i:'Berries',n:'2 1/2 cups total across breakfasts'}]},
+
+  b6:{id:'b6',servings:1,name:'Sourdough with Cottage Cheese & Jam',protein:'~20g',fiber:'~2g',note:'Cold-ish breakfast · 5 min · toast + top',url:'#',type:'breakfast',ptype:'veg',prep:false,
+    ingredients:[{amt:'2 slices',name:'sourdough bread'},{amt:'3/4 cup',name:'cottage cheese'},{amt:'2 tbsp',name:'sugar-free jam'}],
+    steps:[
+      {title:'Toast the bread',content:'Toast the sourdough slices to your preferred level of crisp.',timerSeconds:180},
+      {title:'Top with cottage cheese',content:'Spread the cottage cheese generously over each slice.'},
+      {title:'Finish with jam',content:'Spoon sugar-free jam over the top and serve right away.'}
+    ],
+    grocery:[{s:'Dairy & oats',i:'Cottage cheese',n:'Breakfast'},{s:'Pantry',i:'Sourdough bread',n:'Breakfast'},{s:'Pantry',i:'Sugar-free jam',n:'Breakfast'}]},
+
+  b7:{id:'b7',servings:1,name:'Protein Smoothie',protein:'~30g',fiber:'~3g',note:'Cold breakfast · 5 min · blend and go',url:'#',type:'breakfast',ptype:'veg',prep:false,
+    ingredients:[{amt:'1 serving (~1 cup)',name:'frozen fruit'},{amt:'1 serving (~3/4 cup)',name:'Greek yogurt'},{amt:'1 serving',name:'protein powder'},{amt:'1 cup',name:'almond milk'}],
+    steps:[
+      {title:'Combine',content:'Add frozen fruit, Greek yogurt, protein powder, and almond milk to a blender.'},
+      {title:'Blend',content:'Blend until smooth, adding a splash more almond milk if it\u2019s too thick.',timerSeconds:60},
+      {title:'Serve',content:'Pour into a glass and drink right away.'}
+    ],
+    grocery:[{s:'Dairy & oats',i:'Greek yogurt (large tub)',n:'Smoothie'},{s:'Frozen',i:'Frozen fruit',n:'Smoothie'},{s:'Pantry',i:'Protein powder',n:'Smoothie'},{s:'Pantry',i:'Almond milk',n:'Smoothie'}]},
+
+  b8:{id:'b8',servings:1,name:'Yogurt & Granola',protein:'',fiber:'',note:'Cold breakfast · 2 min · keep granola separate until serving',url:'#',type:'breakfast',ptype:'veg',prep:true,
+    ingredients:[{amt:'1 cup',name:'Greek yogurt'},{amt:'1/3 cup',name:'granola (peanut-free)'}],
+    steps:[
+      {title:'Add the yogurt',content:'Spoon the Greek yogurt into a bowl or a container for later.'},
+      {title:'Add granola and serve',content:'Top with granola just before eating. If preparing ahead, pack the granola separately so it stays crunchy.'}
+    ],
+    grocery:[{s:'Dairy & oats',i:'Greek yogurt',n:'Yogurt and granola breakfast'},{s:'Pantry',i:'Granola',n:'Choose a peanut-free version'}]},
+  l2:{id:'l2',servings:2,name:'Chicken Tzatziki Bowls',protein:'~34g',fiber:'~5g',note:'Prepped ahead · ~10 min assembly, no stove · Skinnytaste',url:'https://www.skinnytaste.com/chicken-tzatziki-bowls/',type:'lunch',prep:true,ptype:'chicken',
+    adapt:'Shortcut version: rotisserie or pre-cooked chicken, store-bought tzatziki, and microwave rice pouches, so it is assembly only. Olives and red pepper flakes removed; regular tomato instead of cherry tomatoes.',
+    ingredients:[{amt:'~1.5 cups',name:'rotisserie or pre-cooked chicken, sliced or shredded'},{amt:'2 pouches',name:'microwave rice (or quinoa)'},{amt:'1',name:'cucumber, chopped'},{amt:'1',name:'tomato, diced'},{amt:'1/4',name:'red onion, thinly sliced'},{amt:'1/2 cup',name:'store-bought tzatziki'},{amt:'1/3 cup',name:'feta, crumbled'},{amt:'1/2',name:'lemon'}],
+    steps:[
+      {title:'Heat the rice',content:'Microwave the rice pouches per package directions and let them cool a few minutes.',timerSeconds:90},
+      {title:'Chop the veg',content:'Chop the cucumber, dice the tomato, and thinly slice the red onion.'},
+      {title:'Build the bowls',content:'Divide rice between 2 containers. Top with chicken, cucumber, tomato, red onion, and feta, and squeeze lemon over the top.'},
+      {title:'Pack the tzatziki',content:'Keep the tzatziki in a small separate container so the bowls stay crisp. Add it right before eating. These eat cold.'}
+    ],
+    grocery:[{s:'Proteins',i:'Rotisserie chicken or pre-cooked chicken strips',n:'Tzatziki bowls (strips = less waste)'},{s:'Produce',i:'Cucumber',n:'Bowls; use remaining cucumber alongside lunch'},{s:'Produce',i:'Tomato',n:'Tzatziki bowls (regular, not cherry)'},{s:'Produce',i:'Red onion',n:'Tzatziki bowls'},{s:'Produce',i:'Lemon',n:'Multiple meals'},{s:'Dairy & oats',i:'Store-bought tzatziki',n:'Tzatziki bowls'},{s:'Dairy & oats',i:'Feta cheese',n:'Tzatziki bowls'},{s:'Pantry',i:'Microwave rice pouches',n:'Tzatziki bowls'}]},
+
+  l3:{id:'l3',name:'Soy Glazed Chicken Rice Bowl',protein:'~38g',fiber:'~3g',note:'Prepped ahead · Tiffy Cooks · 20 min',url:'https://tiffycooks.com/soy-glazed-chicken-20-minutes-only/',type:'lunch',prep:true,ptype:'chicken',
+    ingredients:[{amt:'1 lb',name:'chicken thighs, boneless skin-on'},{amt:'2 tbsp',name:'cornstarch'},{amt:'3 tbsp',name:'soy sauce'},{amt:'1/2 tsp',name:'five-spice powder'},{amt:'2 cloves',name:'garlic, minced'},{amt:'1 tbsp',name:'honey'},{amt:'2 cups',name:'cooked rice'},{amt:'2',name:'scallions, sliced'}],
+    steps:[
+      {title:'Prep the chicken',content:'Pat chicken dry and coat both sides with a thin layer of cornstarch.'},
+      {title:'Pan-fry',content:'Heat a little oil in a pan and cook chicken skin-side down first, without a lid, until golden and crisp. Flip and cook through, about 5–6 min per side.',timerSeconds:660},
+      {title:'Make the glaze',content:'Mix soy sauce, five-spice powder, garlic, and honey in a small bowl.'},
+      {title:'Glaze the chicken',content:'Pour the glaze into the same pan and simmer 1 minute, spooning it over the chicken until well coated.',timerSeconds:60},
+      {title:'Serve',content:'Slice the chicken and serve over rice, spooning extra sauce on top and finishing with scallions.'}
+    ],
+    grocery:[{s:'Proteins',i:'Chicken thighs',n:'Soy glazed chicken'},{s:'Produce',i:'Scallions',n:'Multiple meals'},{s:'Pantry',i:'Five-spice powder',n:'Soy glazed chicken'},{s:'Pantry',i:'Jasmine rice',n:'Bulk bag'}]},
+
+  l4:{id:'l4',name:'Oyakodon',protein:'~35g',fiber:'~2g',note:'Cook at lunch · Tiffy Cooks · 15 min',url:'https://tiffycooks.com/',type:'lunch',prep:false,ptype:'chicken',
+    ingredients:[{amt:'1/2 lb',name:'chicken thigh, thinly sliced'},{amt:'1/2',name:'onion, sliced'},{amt:'1/3 cup',name:'dashi or chicken stock'},{amt:'2 tbsp',name:'soy sauce'},{amt:'1 tbsp',name:'mirin'},{amt:'1 tsp',name:'sugar'},{amt:'2',name:'eggs, beaten'},{amt:'1 cup',name:'cooked rice'},{amt:'1',name:'scallion, sliced'}],
+    steps:[
+      {title:'Simmer the onion',content:'In a small skillet, combine dashi, soy sauce, mirin, and sugar with the sliced onion. Simmer 3 minutes until onion softens.',timerSeconds:180},
+      {title:'Cook the chicken',content:'Add sliced chicken to the pan and simmer until just cooked through, about 5 minutes.',timerSeconds:300},
+      {title:'Add the egg',content:'Pour the beaten eggs evenly over the chicken and onion. Cover and cook until just set but still a little soft, 1–2 minutes.',timerSeconds:90},
+      {title:'Serve',content:'Slide the chicken-and-egg mixture on top of a bowl of hot rice. Garnish with scallion.'}
+    ],
+    grocery:[{s:'Proteins',i:'Chicken thighs',n:'Oyakodon + honey garlic chicken'},{s:'Produce',i:'Yellow onion',n:'Oyakodon'},{s:'Produce',i:'Scallions',n:'Multiple meals'},{s:'Dairy & oats',i:'Eggs',n:'Oyakodon'},{s:'Pantry',i:'Mirin',n:'Oyakodon'},{s:'Pantry',i:'Dashi powder',n:'Oyakodon (or use chicken stock)'},{s:'Pantry',i:'Soy sauce',n:'Multiple meals'},{s:'Pantry',i:'Sugar',n:'Oyakodon'},{s:'Pantry',i:'Jasmine rice',n:'Bulk bag'}]},
+
+  l5:{id:'l5',name:'Greek Chicken Orzo Salad',protein:'~36g',fiber:'~4g',note:'Cook fresh · Half Baked Harvest · 25 min',url:'https://www.halfbakedharvest.com/',type:'lunch',prep:false,ptype:'chicken',
+    adapt:'No olives, no roasted red peppers.',
+    ingredients:[{amt:'1 cup',name:'orzo, dry'},{amt:'1 lb',name:'chicken breast'},{amt:'1',name:'tomato, diced'},{amt:'1',name:'cucumber, diced'},{amt:'1/4',name:'red onion, thinly sliced'},{amt:'1/2 cup',name:'feta, crumbled'},{amt:'1',name:'lemon, juiced'},{amt:'3 tbsp',name:'olive oil'},{amt:'1 tsp',name:'dried oregano'},{amt:'1 clove',name:'garlic, minced'}],
+    steps:[
+      {title:'Cook the orzo',content:'Boil orzo according to package directions, drain, and let cool.',timerSeconds:600},
+      {title:'Cook the chicken',content:'Season chicken breast with salt, pepper, and a little oregano. Pan-sear in olive oil over medium-high heat, about 6 min per side, until cooked through, then slice.',timerSeconds:720},
+      {title:'Make the dressing',content:'Whisk lemon juice, olive oil, garlic, and remaining oregano with a pinch of salt and pepper.'},
+      {title:'Toss the salad',content:'Combine orzo, chicken, tomatoes, cucumber, red onion, and feta in a bowl. Pour dressing over and toss well.'}
+    ],
+    grocery:[{s:'Proteins',i:'Chicken breast',n:'Greek orzo salad'},{s:'Produce',i:'Tomato',n:'Greek orzo salad'},{s:'Produce',i:'Cucumber',n:'Greek orzo salad'},{s:'Produce',i:'Red onion',n:'Greek orzo salad'},{s:'Produce',i:'Lemon',n:'Greek orzo salad'},{s:'Dairy & oats',i:'Feta cheese',n:'Greek orzo salad'},{s:'Pantry',i:'Orzo pasta',n:'Greek orzo salad'}]},
+
+  l6:{id:'l6',servings:1,revision:'2026-12-crouton-free',name:'Caesar Chicken Pasta Salad',protein:'',fiber:'',note:'Prep ahead · 1 lunch · no croutons',url:'#',type:'lunch',prep:true,ptype:'chicken',
+    adapt:'Your saved creamy lemon-garlic pasta salad, scaled to one lunch. Use pre-cooked chicken. Croutons removed; romaine provides crunch. Keep dressing and romaine separate until serving.',
+    ingredients:[{amt:'2 oz dry',name:'short pasta (rotini or penne)'},{amt:'4 oz',name:'pre-cooked chicken, diced'},{amt:'3/4 cup',name:'romaine, chopped'},{amt:'1 tbsp + 1 tsp',name:'parmesan, grated'},{amt:'1 tbsp + 1 tsp',name:'mayonnaise'},{amt:'1/4',name:'lemon, juiced, to taste'},{amt:'1/4 clove',name:'garlic, finely grated'},{amt:'1/8 tsp',name:'Dijon mustard'}],
+    steps:[
+      {title:'Cook the pasta',content:'Boil pasta according to package directions, drain, and cool.',timerSeconds:600},
+      {title:'Prepare the chicken',content:'Dice 4 oz of rotisserie or other pre-cooked chicken.'},
+      {title:'Make the dressing',content:'Whisk mayonnaise, lemon juice, garlic, dijon, and half the parmesan together until smooth.'},
+      {title:'Pack and serve',content:'Pack cooled pasta and chicken together. Keep romaine and dressing separate until lunch. Toss to serve and top with remaining parmesan.'}
+    ],
+    grocery:[{s:'Proteins',i:'Pre-cooked chicken',n:'4 oz for Tuesday lunch; a small pack avoids rotisserie leftovers'},{s:'Produce',i:'Romaine lettuce',n:'3/4 cup chopped'},{s:'Produce',i:'Lemon',n:'1/4 lemon; use remaining lemon in drinks or as seasoning'},{s:'Produce',i:'Garlic',n:'About 6 cloves across this plan'},{s:'Dairy & oats',i:'Parmesan',n:'About 1/2 cup covers pasta salad and sheet-pan chicken'},{s:'Pantry',i:'Short pasta',n:'2 oz dry'},{s:'Pantry',i:'Mayonnaise',n:'About 1/3 cup across the plan'},{s:'Pantry',i:'Dijon mustard',n:'1/8 tsp; mild dressing'}]},
+
+  l7:{id:'l7',name:'Lemon Tahini Quinoa Salad',protein:'~18g',fiber:'~9g',note:'Prepped ahead · plant-based · ~15 min · adapted from Marianna\u2019s Pantry',url:'https://mariannaspantry.com/',type:'lunch',prep:true,ptype:'veg',
+    adapt:'Original honey-mustard-balsamic dressing swapped for a lemon-tahini dressing. Dried apricots stand in for peaches when they\u2019re out of season. Source URL unverified — worth double-checking against the original before your next grocery run.',
+    ingredients:[{amt:'1 cup',name:'quinoa, dry'},{amt:'1 can (15oz)',name:'chickpeas, drained and rinsed'},{amt:'2 cups',name:'baby spinach'},{amt:'1/3 cup',name:'dried apricots, chopped'},{amt:'1/3 cup',name:'feta, crumbled'},{amt:'3 tbsp',name:'tahini'},{amt:'1',name:'lemon, juiced and zested'},{amt:'2 tbsp',name:'olive oil'},{amt:'1 clove',name:'garlic, minced'},{amt:'2-3 tbsp',name:'water, to thin dressing'}],
+    steps:[
+      {title:'Cook the quinoa',content:'Rinse and cook quinoa according to package directions, then let it cool.',timerSeconds:900},
+      {title:'Make the dressing',content:'Whisk tahini, lemon juice and zest, olive oil, and garlic together, adding water a tablespoon at a time until smooth and pourable.'},
+      {title:'Combine',content:'In a large bowl, toss quinoa, chickpeas, spinach, and dried apricots together.'},
+      {title:'Dress and top',content:'Pour dressing over and toss to coat. Top with feta before serving. Keeps well in the fridge for meal prep.'}
+    ],
+    grocery:[{s:'Produce',i:'Baby spinach',n:'Quinoa salad'},{s:'Pantry',i:'Quinoa',n:'Quinoa salad'},{s:'Pantry',i:'Chickpeas, canned',n:'Quinoa salad'},{s:'Pantry',i:'Dried apricots',n:'Quinoa salad'},{s:'Pantry',i:'Tahini',n:'Quinoa salad dressing'},{s:'Produce',i:'Lemon',n:'Quinoa salad dressing'},{s:'Dairy & oats',i:'Feta cheese',n:'Quinoa salad'}]},
+
+  l8:{id:'l8',name:'Smoky Corn & Chicken Salad',protein:'~28g',fiber:'~4g',note:'Cook at lunch or prep ahead · ~40 min · adapted from Tiffy Cooks',url:'https://tiffycooks.com/tex-mex-inspired-creamy-corn-chicken-salad/',type:'lunch',prep:true,ptype:'chicken',
+    adapt:'Jalapeño, cilantro, and chili powder removed. Mild taco seasoning and smoked paprika used in place of the heat.',
+    ingredients:[{amt:'1 lb',name:'chicken breast'},{amt:'1 tbsp',name:'mild taco seasoning'},{amt:'2 cups',name:'corn kernels (fresh or frozen)'},{amt:'1/2 tsp',name:'smoked paprika'},{amt:'1',name:'cucumber, diced'},{amt:'1/4',name:'red onion, diced'},{amt:'1/3 cup',name:'mayonnaise'},{amt:'1',name:'lemon, juiced'},{amt:'1 clove',name:'garlic, minced'}],
+    steps:[
+      {title:'Season and cook the chicken',content:'Coat chicken with mild taco seasoning and pan-sear over medium-high heat until golden and cooked through, about 6–7 min per side, then dice.',timerSeconds:780},
+      {title:'Char the corn',content:'In the same pan, sauté corn with smoked paprika for a few minutes until lightly charred and fragrant.',timerSeconds:240},
+      {title:'Make the dressing',content:'Whisk mayonnaise, lemon juice, and garlic together.'},
+      {title:'Combine',content:'Toss chicken, corn, cucumber, and red onion together, then fold in the dressing. Serve warm or chilled — keeps 3–4 days in the fridge.'}
+    ],
+    grocery:[{s:'Proteins',i:'Chicken breast',n:'Smoky corn salad'},{s:'Produce',i:'Corn (fresh or frozen)',n:'Smoky corn salad'},{s:'Produce',i:'Cucumber',n:'Smoky corn salad'},{s:'Produce',i:'Red onion',n:'Smoky corn salad'},{s:'Produce',i:'Lemon',n:'Smoky corn salad'},{s:'Pantry',i:'Mild taco seasoning',n:'Smoky corn salad'},{s:'Pantry',i:'Mayonnaise',n:'Smoky corn salad'}]},
+
+  l9:{id:'l9',servings:1,name:'Prepared Shrimp Salad',protein:'',fiber:'',note:'Already prepared · use one of your two ready-made lunches',url:'#',type:'lunch',ptype:'shrimp',prep:true,
+    adapt:'Your existing prepared shrimp salad. Ingredients and dressing were not supplied, so no recipe or shopping ingredients have been invented.',
+    ingredients:[],steps:[{title:'Serve your prepared lunch',content:'Use one of your already-prepared shrimp salads. Keep any crunchy components separate until eating.'}],grocery:[]},
+  d1:{id:'d1',servings:2,revision:'2026-12-two-portions',name:'Teriyaki Salmon Bowl',protein:'',fiber:'',note:'Quick · dinner + Friday lunch · ~25 min',url:'https://mariannaspantry.com/teriyaki-salmon-bowls/',type:'dinner',ptype:'salmon',
+    adapt:'Store-bought teriyaki sauce instead of making it from scratch.',
+    ingredients:[{amt:'2 (about 12 oz total)',name:'salmon fillets'},{amt:'1/2 cup',name:'store-bought mild teriyaki sauce'},{amt:'2 cups',name:'cooked rice'},{amt:'1',name:'cucumber, sliced'},{amt:'1 cup',name:'edamame, shelled'},{amt:'1',name:'avocado, sliced'},{amt:'2',name:'scallions, sliced'},{amt:'2 tsp',name:'sesame seeds'}],
+    steps:[
+      {title:'Prepare the salmon',content:'Brush the salmon with some teriyaki sauce. Reserve the remaining sauce separately for serving. Start the rice while the oven heats.'},
+      {title:'Cook the salmon',content:'Bake at 400°F for about 12–15 minutes, or pan-sear about 4 minutes per side. Check the thickest part reaches 145°F; timing depends on thickness.',timerSeconds:780},
+      {title:'Warm the edamame',content:'Microwave or boil the edamame until hot, about 2 minutes.',timerSeconds:120},
+      {title:'Serve and pack lunch',content:'Divide rice, salmon, and edamame between dinner and Friday lunch. Keep lunch cucumber, avocado, and reserved sauce separate until serving. Finish with scallions and sesame seeds.'}
+    ],
+    grocery:[{s:'Proteins',i:'Salmon fillet',n:'1.5 lb total: 12 oz Thursday and 12 oz Saturday'},{s:'Produce',i:'Cucumber',n:'3 total covers salmon bowls, dumpling sides, and salmon salad'},{s:'Produce',i:'Avocado',n:'2 total: Thursday and Saturday batches'},{s:'Produce',i:'Scallions',n:'6 total across this plan'},{s:'Frozen',i:'Edamame',n:'2 cups shelled total, including dumpling sides'},{s:'Pantry',i:'Store-bought teriyaki sauce',n:'1/2 cup, mild'},{s:'Pantry',i:'Sesame seeds',n:'1 tbsp total'},{s:'Pantry',i:'Jasmine rice',n:'About 7 cups cooked across this plan; roughly 2 1/3 cups dry, check package yield'}]},
+
+  d2:{id:'d2',name:'Miso Salmon Bowl',protein:'~35g',fiber:'~7g',note:'Oven or broiler · feastingathome',url:'https://www.feastingathome.com/miso-salmon-bowls/',type:'dinner',ptype:'salmon',
+    ingredients:[{amt:'1',name:'salmon fillet (~1 lb)'},{amt:'2 tbsp',name:'miso paste'},{amt:'1 tbsp',name:'mirin'},{amt:'1 tbsp',name:'soy sauce'},{amt:'2 cups',name:'cooked rice'},{amt:'1',name:'avocado, sliced'},{amt:'1 cup',name:'edamame, shelled'},{amt:'1 cup',name:'red cabbage, shredded'},{amt:'1 cup',name:'mushrooms, sliced'},{amt:'2',name:'scallions, sliced'}],
+    steps:[
+      {title:'Make the glaze',content:'Whisk miso paste, mirin, and soy sauce into a smooth glaze.'},
+      {title:'Marinate',content:'Coat the salmon in the glaze and let sit at least 15 minutes.',timerSeconds:900},
+      {title:'Cook the salmon',content:'Broil or bake at 425°F for 8–10 minutes until the top caramelizes and the salmon flakes easily.',timerSeconds:600},
+      {title:'Sauté mushrooms',content:'While the salmon cooks, sauté mushrooms in a little oil until golden, about 5 minutes.',timerSeconds:300},
+      {title:'Assemble',content:'Build bowls with rice, salmon, avocado, edamame, cabbage, and mushrooms. Garnish with scallions.'}
+    ],
+    grocery:[{s:'Proteins',i:'Salmon fillet',n:'Miso salmon bowl'},{s:'Produce',i:'Avocado',n:'Miso salmon bowl'},{s:'Produce',i:'Mushrooms',n:'Miso salmon bowl'},{s:'Produce',i:'Red cabbage or coleslaw bag',n:'Miso salmon bowl'},{s:'Produce',i:'Scallions',n:'Multiple meals'},{s:'Frozen',i:'Edamame',n:'Miso salmon bowl'},{s:'Pantry',i:'Miso paste',n:'Miso glaze'},{s:'Pantry',i:'Mirin',n:'Miso glaze'},{s:'Pantry',i:'Jasmine rice',n:'Bulk bag'}]},
+
+  d3:{id:'d3',name:'One-Pot Lemon-Dill Miso Butter Salmon Rice',protein:'~37g',fiber:'~3g',note:'One pot · Tiffy Cooks · 20 min',url:'https://tiffycooks.com/',type:'dinner',ptype:'salmon',
+    ingredients:[{amt:'1',name:'salmon fillet (~1 lb)'},{amt:'1 cup',name:'rice, rinsed'},{amt:'1 3/4 cups',name:'chicken or vegetable stock'},{amt:'1 tbsp',name:'miso paste'},{amt:'2 cloves',name:'garlic, minced'},{amt:'2 tbsp',name:'butter'},{amt:'1',name:'lemon, juiced'},{amt:'2 tbsp',name:'fresh dill, chopped'}],
+    steps:[
+      {title:'Start the rice',content:'In a pot, whisk stock with miso and garlic. Add rinsed rice and bring to a simmer.',timerSeconds:120},
+      {title:'Add the salmon',content:'Nestle the salmon fillet on top of the rice. Cover and cook on low until rice is tender and salmon is cooked through, about 18 minutes.',timerSeconds:1080},
+      {title:'Finish',content:'Remove from heat. Stir in butter and lemon juice, gently flaking the salmon into the rice. Sprinkle with fresh dill before serving.'}
+    ],
+    grocery:[{s:'Proteins',i:'Salmon fillet',n:'Buy 2 — one for each salmon dinner, freeze one'},{s:'Produce',i:'Lemon',n:'Multiple meals'},{s:'Produce',i:'Fresh dill',n:'Buy closer to the day, or use dried'},{s:'Produce',i:'Garlic',n:'Multiple meals'},{s:'Dairy & oats',i:'Butter',n:'Miso butter salmon rice'},{s:'Pantry',i:'Miso paste',n:'Miso butter salmon rice'},{s:'Pantry',i:'Chicken stock',n:'Multiple meals'},{s:'Pantry',i:'Jasmine rice',n:'Bulk bag'}]},
+
+  d4:{id:'d4',name:'Teriyaki Chicken Bowl',protein:'~37g',fiber:'~5g',note:'One pan · 25 min',url:'https://wholesomemadeeasy.com/teriyaki-chicken-and-rice-bowls/',type:'dinner',ptype:'chicken',
+    ingredients:[{amt:'1 lb',name:'chicken breast, cubed'},{amt:'3 tbsp',name:'soy sauce'},{amt:'2 tbsp',name:'honey'},{amt:'2 cloves',name:'garlic, minced'},{amt:'1 tsp',name:'fresh ginger, grated'},{amt:'1 tsp',name:'cornstarch (optional, to thicken)'},{amt:'2 cups',name:'broccoli florets'},{amt:'2 cups',name:'cooked rice'},{amt:'1',name:'avocado, sliced'},{amt:'1 tsp',name:'sesame seeds'}],
+    steps:[
+      {title:'Cook the chicken',content:'Cook cubed chicken in a hot pan with a little oil until browned and cooked through, 7–8 minutes.',timerSeconds:480},
+      {title:'Make the sauce',content:'Whisk soy sauce, honey, garlic, and ginger together.'},
+      {title:'Glaze',content:'Pour sauce over the chicken and simmer until glazed and slightly thickened, adding a cornstarch slurry if you want it thicker.',timerSeconds:180},
+      {title:'Steam the broccoli',content:'Steam or microwave broccoli until just tender, about 4 minutes.',timerSeconds:240},
+      {title:'Assemble',content:'Serve chicken over rice with broccoli and avocado, finished with sesame seeds.'}
+    ],
+    grocery:[{s:'Proteins',i:'Chicken breast',n:'Teriyaki chicken bowl'},{s:'Produce',i:'Broccoli',n:'Teriyaki chicken bowl'},{s:'Produce',i:'Avocado',n:'Teriyaki chicken bowl'},{s:'Pantry',i:'Jasmine rice',n:'Bulk bag'},{s:'Pantry',i:'Honey',n:'Teriyaki sauce'}]},
+
+  d5:{id:'d5',name:'Thai Basil Chicken',protein:'~38g',fiber:'~5g',note:'Week A — basil only, no cilantro',url:'https://onehappybite.com/thai-basil-chicken-stir-fry-high-protein-asian-recipe/',type:'dinner',ptype:'chicken',
+    adapt:'Basil only — no cilantro, no chili heat.',
+    ingredients:[{amt:'1 lb',name:'ground chicken'},{amt:'3 cloves',name:'garlic, minced'},{amt:'1 cup',name:'fresh basil leaves'},{amt:'2 tbsp',name:'soy sauce'},{amt:'1 tbsp',name:'oyster sauce'},{amt:'1 tsp',name:'fish sauce'},{amt:'1 tsp',name:'sugar'},{amt:'2 cups',name:'cooked rice'},{amt:'1',name:'egg (optional, fried)'}],
+    steps:[
+      {title:'Sauté the garlic',content:'Heat oil in a wok or large pan and sauté garlic until fragrant, about 30 seconds.',timerSeconds:30},
+      {title:'Cook the chicken',content:'Add ground chicken, breaking it up as it cooks, until browned through, about 5–6 minutes.',timerSeconds:360},
+      {title:'Season',content:'Stir in soy sauce, oyster sauce, fish sauce, and sugar. Stir-fry another 2 minutes.',timerSeconds:120},
+      {title:'Finish with basil',content:'Remove from heat and stir in basil leaves until just wilted.'},
+      {title:'Serve',content:'Serve over rice, topped with a fried egg if you like.'}
+    ],
+    grocery:[{s:'Proteins',i:'Ground chicken',n:'Thai basil chicken'},{s:'Produce',i:'Fresh basil',n:'Thai basil chicken'},{s:'Pantry',i:'Oyster sauce',n:'Thai basil chicken'},{s:'Pantry',i:'Fish sauce',n:'Thai basil chicken'},{s:'Pantry',i:'Jasmine rice',n:'Bulk bag'},{s:'Dairy & oats',i:'Eggs',n:'Optional topping'}]},
+
+  d6:{id:'d6',name:'Sesame Teriyaki Chicken',protein:'~40g',fiber:'~5g',note:'One pan · 20 min · no bell pepper',url:'https://www.halfbakedharvest.com/sesame-teriyaki-chicken/',type:'dinner',ptype:'chicken',
+    adapt:'No bell peppers. Cucumber salad kept mild — no chili.',
+    ingredients:[{amt:'1 lb',name:'chicken breast, cubed'},{amt:'3 tbsp',name:'soy sauce'},{amt:'1 tbsp',name:'sesame oil'},{amt:'2 cloves',name:'garlic, minced'},{amt:'1 tsp',name:'fresh ginger, grated'},{amt:'1 tbsp',name:'honey'},{amt:'1 tsp',name:'sesame seeds'},{amt:'1',name:'cucumber, sliced'},{amt:'1 tsp',name:'rice vinegar'},{amt:'2 cups',name:'cooked rice'}],
+    steps:[
+      {title:'Cook the chicken',content:'Season chicken and pan-sear in a hot pan until browned and cooked through, about 7 minutes.',timerSeconds:420},
+      {title:'Make the glaze',content:'Whisk soy sauce, sesame oil, garlic, ginger, and honey together.'},
+      {title:'Glaze the chicken',content:'Pour glaze over chicken and simmer until sticky and coating the chicken, about 2 minutes.',timerSeconds:120},
+      {title:'Quick cucumber salad',content:'Toss sliced cucumber with a splash of rice vinegar and sesame oil.'},
+      {title:'Serve',content:'Serve chicken over rice with the cucumber salad on the side, finished with sesame seeds.'}
+    ],
+    grocery:[{s:'Proteins',i:'Chicken breast',n:'Sesame teriyaki chicken'},{s:'Produce',i:'Cucumber',n:'Sesame teriyaki chicken'},{s:'Pantry',i:'Sesame seeds',n:'Sesame teriyaki chicken'},{s:'Pantry',i:'Jasmine rice',n:'Bulk bag'}]},
+
+  d7:{id:'d7',servings:2,revision:'2026-12-broccoli',name:'Sheet Pan Garlic Parmesan Chicken & Potatoes',protein:'',fiber:'',note:'One sheet pan · ~40 min · dinner + Thursday lunch',url:'#',type:'dinner',ptype:'chicken',
+    ingredients:[{amt:'1 lb',name:'chicken thighs'},{amt:'1 lb',name:'baby potatoes, halved'},{amt:'2 cups',name:'broccoli florets'},{amt:'3 tbsp',name:'olive oil'},{amt:'3 cloves',name:'garlic, minced'},{amt:'1 tsp',name:'dried oregano'},{amt:'1/3 cup',name:'parmesan, grated'},{amt:'to taste',name:'salt and pepper'}],
+    steps:[
+      {title:'Roast the potatoes',content:'Toss potatoes with half the olive oil, garlic, oregano, salt, and pepper. Spread on a sheet pan and roast at 425°F for 15 minutes.',timerSeconds:900},
+      {title:'Add the chicken and broccoli',content:'Season chicken with remaining oil, garlic, and herbs. Add to the sheet pan and roast about 20–25 minutes, until chicken reaches 165°F and potatoes are tender. Add broccoli during the final 12–15 minutes, on a second tray if crowded.',timerSeconds:1350},
+      {title:'Finish',content:'Sprinkle parmesan over everything during the final 5 minutes of roasting. Divide into dinner and Thursday lunch.'}
+    ],
+    grocery:[{s:'Proteins',i:'Chicken thighs',n:'2.5 lb total: 1 lb Tuesday, 1 lb Wednesday, 1/2 lb Sunday'},{s:'Produce',i:'Baby potatoes',n:'1 lb'},{s:'Produce',i:'Broccoli',n:'5 cups florets across the plan; frozen works too'},{s:'Produce',i:'Garlic',n:'About 6 cloves total'},{s:'Dairy & oats',i:'Parmesan',n:'About 1/2 cup total'},{s:'Pantry',i:'Olive oil',n:'3 tbsp'},{s:'Pantry',i:'Dried oregano',n:'1 tsp'},{s:'Pantry',i:'Salt and black pepper',n:'Season to taste'}]},
+
+  d9:{id:'d9',servings:1,revision:'2026-12-single-portion',name:'Honey Garlic Glazed Chicken Rice Bowl',protein:'',fiber:'',note:'Quick · ~30 min · Sunday dinner',url:'https://tiffycooks.com/honey-garlic-glazed-chicken-rice-bowl/',type:'dinner',ptype:'chicken',
+    adapt:'Broccoli added as a side. This version is scaled to one Sunday dinner.',
+    ingredients:[{amt:'1/2 lb',name:'chicken thighs'},{amt:'1 1/2 tbsp',name:'soy sauce'},{amt:'1 tbsp',name:'chicken stock'},{amt:'1 tbsp',name:'honey'},{amt:'1/4 tsp',name:'black pepper'},{amt:'1 clove',name:'garlic, minced'},{amt:'1/2 tsp',name:'cornstarch'},{amt:'1',name:'scallion, sliced (whites and greens separated)'},{amt:'1 cup',name:'cooked rice'},{amt:'1 cup',name:'broccoli florets'}],
+    steps:[
+      {title:'Make the sauce',content:'Whisk soy sauce, chicken stock, honey, black pepper, garlic, and cornstarch until smooth. Set aside.'},
+      {title:'Infuse the oil',content:'Heat oil in a skillet over medium heat. Add the white parts of the scallion and cook 1–2 minutes until fragrant, then remove and discard.',timerSeconds:90},
+      {title:'Cook the chicken',content:'Add chicken to the pan in a single layer and sear about 5–7 minutes, stirring occasionally, until golden and the thickest piece reaches 165°F.',timerSeconds:360},
+      {title:'Glaze',content:'Stir the sauce again and pour into the pan. Simmer on high 2 minutes, stirring, until thickened and coating the chicken.',timerSeconds:120},
+      {title:'Steam the broccoli',content:'Steam or microwave the broccoli until just tender, about 4 minutes.',timerSeconds:240},
+      {title:'Serve',content:'Spoon over rice with broccoli and top with scallion greens. This batch makes one Sunday dinner.'}
+    ],
+    grocery:[{s:'Proteins',i:'Chicken thighs',n:'2.5 lb total across this plan'},{s:'Produce',i:'Broccoli',n:'5 cups total across this plan'},{s:'Produce',i:'Scallions',n:'6 total'},{s:'Produce',i:'Garlic',n:'About 6 cloves total'},{s:'Pantry',i:'Honey',n:'1 tbsp, plus up to 2 tsp for optional yogurt drizzles'},{s:'Pantry',i:'Soy sauce',n:'5 1/2 tbsp plus a splash total'},{s:'Pantry',i:'Cornstarch',n:'1/2 tsp'},{s:'Pantry',i:'Chicken stock',n:'1 tbsp; freeze extra stock in small portions'},{s:'Pantry',i:'Salt and black pepper',n:'To taste; Sunday uses 1/4 tsp black pepper'},{s:'Pantry',i:'Neutral cooking oil',n:'For chicken and dumplings'},{s:'Pantry',i:'Jasmine rice',n:'7 cups cooked total'}]},
+
+  d10:{id:'d10',servings:2,revision:'2026-12-two-portions',name:'Crispy Rice Salmon Sushi Salad',protein:'',fiber:'',note:'~38 min · dinner + Sunday lunch · mild dressing',url:'https://avocadoskillet.com/crispy-rice-salmon-sushi-salad-with-spicy-mayo-dressing/',type:'dinner',ptype:'salmon',
+    adapt:'Cilantro removed. Dressing kept mild — no sriracha or chili crunch, just seasoned mayo.',
+    ingredients:[{amt:'12 oz total',name:'salmon fillets'},{amt:'2 cups',name:'cooked rice, cooled'},{amt:'2 tbsp, plus a splash for dressing',name:'soy sauce'},{amt:'1 tbsp',name:'sesame oil'},{amt:'1',name:'cucumber, diced'},{amt:'1',name:'avocado, diced'},{amt:'1/4 cup',name:'mayonnaise'},{amt:'1 tsp',name:'rice vinegar'},{amt:'2',name:'scallions, sliced'},{amt:'1 tsp',name:'sesame seeds'}],
+    steps:[
+      {title:'Crisp the rice',content:'Toss cooled rice with soy sauce and sesame oil. Spread in a thin layer on a lined baking sheet and bake at 425°F for 15–20 minutes until crisp, tossing halfway.',timerSeconds:1050},
+      {title:'Cook the salmon',content:'Season and bake or pan-sear the salmon until the thickest part reaches 145°F, then break into large pieces.',timerSeconds:720},
+      {title:'Make the dressing',content:'Whisk mayonnaise and rice vinegar together with a small splash of soy sauce — kept mild, no heat.'},
+      {title:'Assemble',content:'Combine crispy rice, salmon, cucumber, and avocado in a bowl. Drizzle with dressing and top with scallions and sesame seeds.'},
+      {title:'Pack Sunday lunch',content:'Before dressing the dinner portion, pack the second serving for Sunday lunch. Keep rice, dressing, and crisp vegetables separate. Cut the lunch avocado when serving if practical. Refrigerate promptly.'}
+    ],
+    grocery:[{s:'Proteins',i:'Salmon fillet',n:'12 oz for this batch; 1.5 lb total for the week'},{s:'Produce',i:'Cucumber',n:'1 for this batch'},{s:'Produce',i:'Avocado',n:'1 for this batch'},{s:'Produce',i:'Scallions',n:'2 for this batch'},{s:'Pantry',i:'Mayonnaise',n:'1/4 cup for this batch'},{s:'Pantry',i:'Jasmine rice',n:'2 cups cooked for this batch'},{s:'Pantry',i:'Soy sauce',n:'5 1/2 tbsp plus a splash total across the plan'},{s:'Pantry',i:'Sesame oil',n:'1 tbsp + 3/4 tsp total'},{s:'Pantry',i:'Rice vinegar',n:'1 1/2 tsp total; keep dressing mild'},{s:'Pantry',i:'Sesame seeds',n:'1 tbsp total'}]},
+
+  d11:{id:'d11',servings:2,revision:'2026-12-two-portions',name:'Chicken Blanket Dumplings',protein:'',fiber:'',note:'~30 min · dinner + Saturday lunch · cucumber and edamame sides',url:'https://iwashyoudry.com/viral-blanket-dumplings-recipe/',type:'dinner',ptype:'chicken',
+    adapt:'Ground chicken instead of pork, with sesame oil for moisture. Makes two portions of six dumplings each, with cucumber and edamame. Mix the filling gently.',
+    ingredients:[{amt:'1/2 lb',name:'ground chicken'},{amt:'1',name:'scallion, finely chopped'},{amt:'1 clove',name:'garlic, minced'},{amt:'1/2 tsp',name:'fresh ginger, grated'},{amt:'1 tbsp',name:'soy sauce'},{amt:'1/2 tsp',name:'sugar'},{amt:'3/4 tsp',name:'sesame oil'},{amt:'1/8 tsp',name:'white or black pepper'},{amt:'1/8 tsp',name:'salt'},{amt:'12',name:'dumpling wrappers'},{amt:'as needed',name:'water, for steaming'},{amt:'1 tbsp',name:'soy sauce (for dipping sauce)'},{amt:'1/2 tsp',name:'rice vinegar (for dipping sauce)'},{amt:'1/2',name:'cucumber, sliced'},{amt:'1 cup',name:'shelled edamame, cooked'},{amt:'1 tsp',name:'neutral oil for the pan'}],
+    steps:[
+      {title:'Mix the filling',content:'Combine ground chicken, scallions, garlic, ginger, soy sauce, sugar, sesame oil, white pepper, and salt in a bowl. Mix by hand just until it comes together and feels a little sticky — don\u2019t overmix.'},
+      {title:'Form the balls',content:'Divide the filling into 12 small balls and place on a plate. Keep wrappers covered while working.'},
+      {title:'Blanket each one',content:'Heat a lightly oiled nonstick pan over medium. Place the meatballs in the pan spaced apart, then drape one wrapper over each and gently squeeze around the base so it sticks like a little blanket.'},
+      {title:'Steam',content:'Add a splash of water to the pan, cover, and steam about 6–8 minutes. Check the center of a dumpling reaches 165°F; continue cooking if needed.',timerSeconds:420},
+      {title:'Crisp the bottoms',content:'Uncover and let the bottoms cook another 2–3 minutes until golden and crisp.',timerSeconds:150},
+      {title:'Serve and pack lunch',content:'Whisk the dipping soy sauce and small amount of rice vinegar together. Serve half the dumplings with half the cucumber and edamame. Pack the remainder for Saturday lunch, keeping dipping sauce and cucumber separate.'}
+    ],
+    grocery:[{s:'Proteins',i:'Ground chicken',n:'1/2 lb; freeze remaining package if buying 1 lb'},{s:'Produce',i:'Scallions',n:'1 for dumplings'},{s:'Produce',i:'Garlic',n:'1 clove for dumplings'},{s:'Produce',i:'Fresh ginger',n:'1/2 tsp grated; freeze the remainder'},{s:'Produce',i:'Cucumber',n:'1/2 for dumpling sides'},{s:'Frozen',i:'Edamame',n:'1 cup for dumpling sides'},{s:'Pantry',i:'Dumpling wrappers',n:'12; freeze the remainder'},{s:'Pantry',i:'Soy sauce',n:'5 1/2 tbsp plus a splash total across the plan'},{s:'Pantry',i:'Sugar',n:'1/2 tsp'},{s:'Pantry',i:'Sesame oil',n:'1 tbsp + 3/4 tsp total across the plan'},{s:'Pantry',i:'Rice vinegar',n:'1 1/2 tsp total across the plan'},{s:'Pantry',i:'Neutral cooking oil',n:'For chicken and dumplings'}]}
+};
+
+const WEEK_PATTERNS={
+  A:[{b:'b4',l:'l4',lPrep:false,d:'d6'},{b:'b4',l:'l8',lPrep:true,d:'d9'},{b:'b4',l:'l5',lPrep:false,d:'d5'},{b:'b4',l:'l7',lPrep:true,d:'d11'},{b:'b4',l:'l4',lPrep:false,d:'d4'},{b:'b4',l:'l8',lPrep:true,d:'d1'},{b:'b4',l:'l7',lPrep:true,d:'d11'}],
+  B:[{b:'b4',l:'l2',lPrep:true,d:'d6'},{b:'b4',l:'l3',lPrep:true,d:'d4'},{b:'b4',l:'l4',lPrep:false,d:'d2'},{b:'b4',l:'l6',lPrep:true,d:'d9'},{b:'b4',l:'l4',lPrep:false,d:'d7'},{b:'b4',l:'l2',lPrep:true,d:'d4'},{b:'b4',l:'l3',lPrep:true,d:'d2'}],
+  C:[{b:'b4',l:'l5',lPrep:false,d:'d1'},{b:'b4',l:'l2',lPrep:true,d:'d3'},{b:'b4',l:'l4',lPrep:false,d:'d2'},{b:'b4',l:'l5',lPrep:false,d:'d1'},{b:'b4',l:'l7',lPrep:true,d:'d3'},{b:'b4',l:'l2',lPrep:true,d:'d2'},{b:'b4',l:'l4',lPrep:false,d:'d1'}]
+};
+
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_SHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ─── BAKED-IN PLAN (Tue Dec 8 lunch – Sun Dec 13 dinner, 2026) ───
+const BAKED_PLAN_VERSION='2026-12-08-v1';
+const BAKED_PLAN={
+  startDate:'2026-12-08',endDate:'2026-12-13',weekType:'B',
+  preparedMeals:{},stockedItems:[],bowlVegetable:'Broccoli',chickenCut:'Chicken thighs',bowlServings:{go_chicken:2},
+  prepByDate:{
+    '2026-12-07':'Prepare Tuesday Caesar chicken pasta salad without croutons. Keep romaine and dressing separate. Portion and freeze proteins for later in the week.',
+    '2026-12-08':'Make two barbecue chicken bowls: dinner and Wednesday lunch. Pack yogurt, berries, and granola separately for Wednesday breakfast.',
+    '2026-12-09':'Make sheet-pan chicken, potatoes, and broccoli for dinner and Thursday lunch. Mix one jar of berry chia oats. Thaw Thursday salmon in the refrigerator if frozen.',
+    '2026-12-10':'Make two teriyaki salmon bowls: dinner and Friday lunch. Pack Friday yogurt breakfast. Thaw Friday ground chicken in the refrigerator if frozen.',
+    '2026-12-11':'Make chicken blanket dumplings with cucumber and edamame for dinner and Saturday lunch. Thaw Saturday salmon in the refrigerator if frozen.',
+    '2026-12-12':'Make crispy rice salmon salad for dinner and Sunday lunch. Keep rice, vegetables, and dressing separate for lunch. Thaw Sunday chicken in the refrigerator if frozen.',
+    '2026-12-13':'Lunch is ready. Cook one serving of honey-garlic chicken, rice, and broccoli for dinner.'
+  },
+  notes:'Approved December 8–13 plan for one. Starts Tuesday lunch; no weekend breakfasts. Tuesday–Saturday dinners each cover next-day lunch. Caesar pasta salad has no croutons. Check current inventory before shopping.',
+  days:[
+    {date:'2026-12-08',b:'b4',l:'l6',lPrep:true,d:'go_chicken',isOut:false,skipBreakfast:true,skipLunch:false,skipDinner:false},
+    {date:'2026-12-09',b:'b4',l:'go_chicken',lPrep:true,d:'d7',isOut:false,skipBreakfast:false,skipLunch:false,skipDinner:false},
+    {date:'2026-12-10',b:'b5',l:'d7',lPrep:true,d:'d1',isOut:false,skipBreakfast:false,skipLunch:false,skipDinner:false},
+    {date:'2026-12-11',b:'b4',l:'d1',lPrep:true,d:'d11',isOut:false,skipBreakfast:false,skipLunch:false,skipDinner:false},
+    {date:'2026-12-12',b:'b4',l:'d11',lPrep:true,d:'d10',isOut:false,skipBreakfast:true,skipLunch:false,skipDinner:false},
+    {date:'2026-12-13',b:'b4',l:'d10',lPrep:true,d:'d9',isOut:false,skipBreakfast:true,skipLunch:false,skipDinner:false}
+  ]
+};
+// ─── STATE ───────────────────────────────────────────────────────
+let weekTypes=JSON.parse(localStorage.getItem('mealWeekTypes')||'null')||{A:{label:'Week A',sub:'Ground chicken focus'},B:{label:'Week B',sub:'Rotisserie chicken focus'},C:{label:'Week C',sub:'Salmon focus'}};
+let currentWeek=localStorage.getItem('mealPlanWeek')||BAKED_PLAN.weekType;
+let checkedItems=JSON.parse(localStorage.getItem('mealChecked')||'{}');
+let customGrocery=JSON.parse(localStorage.getItem('mealCustomGrocery')||'{}');
+let storedPlanVersion=localStorage.getItem('mealPlanVersion')||null;
+let plan;
+if(storedPlanVersion===BAKED_PLAN_VERSION){
+  plan=JSON.parse(localStorage.getItem('mealPlan')||'null');
+}
+if(!plan){
+  plan=JSON.parse(JSON.stringify(BAKED_PLAN));
+  currentWeek=BAKED_PLAN.weekType;
+  checkedItems={};
+  customGrocery={};
+}
+let customRecipes=JSON.parse(localStorage.getItem('mealCustomRecipes')||'[]');
+let activeDay=0;
+let editMode={home:false,plan:false,grocery:false};
+let planView='list';
+let calYear=new Date().getFullYear();
+let calMonth=new Date().getMonth();
+let calActiveDate=null;
+let recipeFilter='all';
+let showAddRecipeForm=false;
+let showDateEditor=false;
+let modalContext=null;
+let cookState={ingredientsDone:{},stepsDone:{}};
+
+function save(){
+  localStorage.setItem('mealWeekTypes',JSON.stringify(weekTypes));
+  localStorage.setItem('mealPlanWeek',currentWeek);
+  localStorage.setItem('mealChecked',JSON.stringify(checkedItems));
+  localStorage.setItem('mealCustomGrocery',JSON.stringify(customGrocery));
+  localStorage.setItem('mealPlan',JSON.stringify(plan));
+  localStorage.setItem('mealPlanVersion',BAKED_PLAN_VERSION);
+  localStorage.setItem('mealCustomRecipes',JSON.stringify(customRecipes));
+}
+
+// ─── MEAL HELPERS ────────────────────────────────────────────────
+function getAllMeals(){
+  const all={...BUILTIN_MEALS};
+  customRecipes.forEach(r=>{all[r.id]=r;});
+  return all;
+}
+function getMeal(id){return getAllMeals()[id]||null;}
+function getMealGrocery(id){return getMeal(id)?.grocery||[];}
+
+function getDotColor(meal){
+  if(!meal) return '#ccc';
+  if(meal.type==='breakfast') return '#c8a96e';
+  if(meal.type==='lunch') return meal.prep?'#3a6b4a':'#c8873a';
+  if(meal.ptype==='salmon') return '#c0504a';
+  if(meal.ptype==='shrimp') return '#3a5fa0';
+  if(meal.isCustom) return '#0f6e56';
+  return '#c8873a';
+}
+function getEmoji(meal){
+  if(!meal) return '?';
+  if(meal.type==='breakfast') return '🥣';
+  if(meal.type==='lunch') return meal.prep?'❄️':'🔥';
+  if(meal.ptype==='salmon') return '🐟';
+  if(meal.ptype==='shrimp') return '🦐';
+  if(meal.isCustom) return '⭐';
+  return '🍗';
+}
+function getIconCls(meal){
+  if(!meal) return 'b-icon';
+  if(meal.type==='breakfast') return 'b-icon';
+  if(meal.type==='lunch') return meal.prep?'l-icon-p':'l-icon-c';
+  if(meal.ptype==='salmon') return 'd-icon-s';
+  if(meal.ptype==='shrimp') return 'd-icon-sh';
+  if(meal.isCustom) return 'd-icon-cu';
+  return 'd-icon-c';
+}
+function lunchTag(lPrep){return lPrep?'<span class="meal-row-tag tag-prepped">prepped</span>':'<span class="meal-row-tag tag-cook">cook</span>';}
+function dinnerTag(meal){
+  if(!meal) return '';
+  if(meal.isCustom) return '<span class="meal-row-tag tag-custom">custom</span>';
+  if(meal.ptype==='salmon') return '<span class="meal-row-tag tag-salmon">salmon</span>';
+  if(meal.ptype==='shrimp') return '<span class="meal-row-tag tag-shrimp">shrimp</span>';
+  return '<span class="meal-row-tag tag-chicken">chicken</span>';
+}
+
+// ─── DATE HELPERS ────────────────────────────────────────────────
+function dateStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function parseDate(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function addDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r;}
+function today(){return dateStr(new Date());}
+function isToday(s){return s===today();}
+function isWeekend(s){const d=parseDate(s).getDay();return d===0||d===6;}
+function formatShort(s){const d=parseDate(s);return MONTHS_SHORT[d.getMonth()]+' '+d.getDate();}
+function formatFull(s){const d=parseDate(s);return DOW[d.getDay()]+', '+MONTHS_SHORT[d.getMonth()]+' '+d.getDate();}
+
+// ─── PLAN BUILDING ───────────────────────────────────────────────
+function buildPlan(startStr,endStr,weekType){
+  const days=[];
+  let cur=parseDate(startStr);
+  const end=parseDate(endStr);
+  while(cur<=end){
+    const ds=dateStr(cur);
+    const dow=cur.getDay();
+    const pi=((dow-1)+7)%7;
+    const pat=WEEK_PATTERNS[weekType][pi];
+    const wknd=dow===0||dow===6;
+    days.push({date:ds,b:pat.b,l:pat.l,lPrep:pat.lPrep,d:pat.d,isOut:false,skipBreakfast:false,skipLunch:wknd,skipDinner:false});
+    cur=addDays(cur,1);
+  }
+  return{startDate:startStr,endDate:endStr,weekType,days};
+}
+
+function initPlanIfNeeded(){
+  if(!plan){
+    plan=buildPlan(today(),dateStr(addDays(new Date(),4)),currentWeek);
+    save();
+  }
+}
+
+// ─── GROCERY ────────────────────────────────────────────────────
+function derivedGroceryList(){
+  const mealIds=new Set();
+  (plan?.days||[]).forEach(day=>{
+    if(day.isOut) return;
+    if(!day.skipBreakfast) mealIds.add(day.b);
+    if(!day.skipLunch) mealIds.add(day.l);
+    if(!day.skipDinner) mealIds.add(day.d);
+  });
+  const seen=new Map();
+  mealIds.forEach(id=>{getMealGrocery(id).forEach(ing=>{if(!seen.has(ing.i)) seen.set(ing.i,ing);});});
+  const sections={};
+  seen.forEach(ing=>{if(!sections[ing.s]) sections[ing.s]=[];sections[ing.s].push({item:ing.i,note:ing.n});});
+  const cKey=currentWeek+'_custom';
+  if(customGrocery[cKey]&&customGrocery[cKey].length){
+    if(!sections['My additions']) sections['My additions']=[];
+    customGrocery[cKey].forEach(ci=>sections['My additions'].push({item:ci.item,note:ci.note||''}));
+  }
+  return sections;
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+}
+function toggleEdit(screen){
+  editMode[screen]=!editMode[screen];
+  document.getElementById('edit-toggle-'+screen).classList.toggle('active',editMode[screen]);
+  if(screen==='home') renderHome();
+  else if(screen==='plan'){renderPlanList();renderCalendar();}
+  else if(screen==='grocery') renderGrocery();
+}
+function setPlanView(v){
+  planView=v;
+  document.getElementById('vt-list').classList.toggle('active',v==='list');
+  document.getElementById('vt-cal').classList.toggle('active',v==='cal');
+  document.getElementById('plan-list-view').style.display=v==='list'?'block':'none';
+  document.getElementById('plan-cal-view').style.display=v==='cal'?'block':'none';
+  if(v==='cal') renderCalendar();
+}
+function advanceWeek(){
+  const order=['A','B','C'];
+  currentWeek=order[(order.indexOf(currentWeek)+1)%3];
+  if(plan){plan.weekType=currentWeek;plan.days=plan.days.map(day=>{const d=parseDate(day.date);const pi=((d.getDay()-1)+7)%7;const pat=WEEK_PATTERNS[currentWeek][pi];return{...day,b:pat.b,l:pat.l,lPrep:pat.lPrep,d:pat.d};});}
+  checkedItems={};customGrocery={};save();renderAll();
+}
+function advanceWeekFromGrocery(){advanceWeek();showScreen('grocery');}
+function resetGroceries(){checkedItems={};save();renderGrocery();}
+
+// ─── MODAL (swap picker) ─────────────────────────────────────────
+function openSwapModal(dayIdx,slot){
+  modalContext={dayIdx,slot};
+  const dp=plan.days[dayIdx];
+  const currentId=dp[slot];
+  const allMeals=getAllMeals();
+  const byType={b:Object.values(allMeals).filter(m=>m.type==='breakfast'),l:Object.values(allMeals).filter(m=>m.type==='lunch'),d:Object.values(allMeals).filter(m=>m.type==='dinner')};
+  const type=slot==='b'?'b':slot==='l'?'l':'d';
+  document.getElementById('modal-title').textContent=slot==='b'?'Swap breakfast':slot==='l'?'Swap lunch':'Swap dinner';
+  document.getElementById('modal-options').innerHTML=byType[type].map(m=>`
+    <div class="modal-option" onclick="selectSwap('${m.id}')">
+      <div class="rr-icon ${getIconCls(m)} mo-icon">${getEmoji(m)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="mo-name">${m.name}${m.isCustom?'<span class="mo-custom-badge">custom</span>':''}</div>
+        <div class="mo-meta">${m.protein||''}${m.fiber?' · '+m.fiber+' fiber':''} · ${m.note||''}</div>
+      </div>
+      <div class="mo-check ${m.id===currentId?'visible':''}">✓</div>
+    </div>`).join('');
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+function selectSwap(mealId){
+  if(!modalContext) return;
+  const dp=plan.days[modalContext.dayIdx];
+  dp[modalContext.slot]=mealId;
+  if(modalContext.slot==='l') dp.lPrep=getMeal(mealId)?.prep||false;
+  save();closeModal();
+  renderHome();renderPlanList();renderCalendar();renderGrocery();
+}
+function closeModal(){document.getElementById('modal-overlay').classList.add('hidden');modalContext=null;}
+
+// ─── COOK MODE ───────────────────────────────────────────────────
+function openCookMode(mealId){
+  const m=getMeal(mealId);
+  if(!m) return;
+  cookState={ingredientsDone:{},stepsDone:{}};
+  document.getElementById('cook-title').textContent=m.name;
+  document.getElementById('cook-source').textContent=m.note||'';
+  const metaRow=document.getElementById('cook-meta-row');
+  const pills=[];
+  if(m.protein) pills.push(m.protein+' protein');
+  if(m.fiber) pills.push(m.fiber+' fiber');
+  if(m.type==='lunch') pills.push(m.prep?'prepped ahead':'cook fresh');
+  metaRow.innerHTML=pills.map(p=>`<span class="cook-meta-pill">${p}</span>`).join('');
+  const adaptEl=document.getElementById('cook-adapt-note');
+  if(m.adapt){adaptEl.style.display='block';adaptEl.innerHTML='💡 <strong>Adapted for you:</strong> '+m.adapt;}
+  else{adaptEl.style.display='none';}
+  const ingList=m.ingredients||[];
+  document.getElementById('cook-ing-list').innerHTML=ingList.map((ing,i)=>`
+    <div class="cook-ing-row" id="cook-ing-${i}" onclick="toggleCookIngredient(${i})">
+      <div class="cook-ing-check"><span class="check-mark">✓</span></div>
+      <div class="cook-ing-amt">${ing.amt}</div>
+      <div class="cook-ing-name">${ing.name}</div>
+    </div>`).join('')||'<div style="padding:14px;font-size:13px;color:var(--text3)">No ingredient list yet.</div>';
+  const steps=m.steps||[];
+  document.getElementById('cook-steps').innerHTML=steps.map((st,i)=>`
+    <div class="cook-step" id="cook-step-${i}" onclick="toggleCookStep(${i})">
+      <div class="cook-step-num">${i+1}</div>
+      <div class="cook-step-body">
+        <div class="cook-step-title">${st.title}</div>
+        <div class="cook-step-content">${st.content}</div>
+        ${st.timerSeconds?`<div class="cook-step-timer">⏱ ${Math.round(st.timerSeconds/60)} min</div>`:''}
+      </div>
+    </div>`).join('')||'<div style="padding:14px;font-size:13px;color:var(--text3)">No steps yet.</div>';
+  const link=document.getElementById('cook-original-link');
+  if(m.url&&m.url!=='#'){link.style.display='block';link.href=m.url;}
+  else{link.style.display='none';}
+  document.getElementById('cook-overlay').classList.add('show');
+  document.getElementById('cook-overlay').scrollTop=0;
+}
+function toggleCookIngredient(i){
+  cookState.ingredientsDone[i]=!cookState.ingredientsDone[i];
+  const el=document.getElementById('cook-ing-'+i);
+  el.classList.toggle('done',!!cookState.ingredientsDone[i]);
+  el.querySelector('.cook-ing-check').classList.toggle('checked',!!cookState.ingredientsDone[i]);
+}
+function toggleCookStep(i){
+  cookState.stepsDone[i]=!cookState.stepsDone[i];
+  document.getElementById('cook-step-'+i).classList.toggle('done',!!cookState.stepsDone[i]);
+}
+function closeCookMode(){document.getElementById('cook-overlay').classList.remove('show');}
+
+// ─── DATE EDITOR ─────────────────────────────────────────────────
+function renderDateEditor(){
+  const el=document.getElementById('date-editor-home');
+  if(!showDateEditor){el.innerHTML='';return;}
+  const s=plan?plan.startDate:today();
+  const e=plan?plan.endDate:dateStr(addDays(new Date(),4));
+  el.innerHTML=`<div class="date-editor">
+    <div class="de-title">Set your planning window</div>
+    <div class="de-row"><span class="de-label">From</span><input class="de-input" type="date" id="de-start" value="${s}"></div>
+    <div class="de-row"><span class="de-label">Through</span><input class="de-input" type="date" id="de-end" value="${e}"></div>
+    <div class="de-actions">
+      <button class="de-btn secondary" onclick="cancelDateEdit()">Cancel</button>
+      <button class="de-btn primary" onclick="applyDateRange()">Set plan</button>
+    </div>
+  </div>`;
+}
+function applyDateRange(){
+  const s=document.getElementById('de-start').value,e=document.getElementById('de-end').value;
+  if(!s||!e||s>e) return;
+  plan=buildPlan(s,e,currentWeek);activeDay=0;showDateEditor=false;save();renderAll();
+}
+function cancelDateEdit(){showDateEditor=false;renderDateEditor();}
+function openDateEditor(){showDateEditor=true;renderDateEditor();}
+function jumpToDay(idx){activeDay=idx;showScreen('plan');setPlanView('list');renderPlanList();}
+
+// ─── HOME ────────────────────────────────────────────────────────
+function renderHome(){
+  initPlanIfNeeded();
+  const h=new Date().getHours();
+  document.getElementById('home-greeting').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  document.getElementById('home-week-label').textContent=weekTypes[currentWeek].label+' — '+weekTypes[currentWeek].sub;
+  ['A','B','C'].forEach((w,i)=>document.getElementById('pip-'+i).classList.toggle('active',w===currentWeek));
+  const wt=weekTypes[currentWeek];
+  const wsWrap=document.getElementById('ws-title-wrap');
+  if(editMode.home){
+    wsWrap.innerHTML=`<input class="ws-title-input" value="${wt.label}" onchange="weekTypes[currentWeek].label=this.value;save();document.getElementById('home-week-label').textContent=weekTypes[currentWeek].label+' — '+weekTypes[currentWeek].sub;">
+    <input class="ws-sub-input" value="${wt.sub}" onchange="weekTypes[currentWeek].sub=this.value;save();">`;
+  } else {
+    wsWrap.innerHTML=`<div class="ws-title">${wt.label}</div><div class="ws-sub">${wt.sub}</div>`;
+  }
+  renderDateEditor();
+  const pwEl=document.getElementById('plan-window-display');
+  if(!showDateEditor&&plan){
+    const s=formatShort(plan.startDate),e=formatShort(plan.endDate);
+    const rng=plan.startDate===plan.endDate?s:s+' – '+e;
+    const pills=plan.days.map((day,i)=>{
+      const d=parseDate(day.date);
+      const b=getMeal(day.b),l=getMeal(day.l),din=getMeal(day.d);
+      const wknd=isWeekend(day.date);
+      return`<div class="pw-day-pill ${isToday(day.date)?'today':''} ${wknd?'weekend':''}" onclick="jumpToDay(${i})">
+        <div class="pw-pill-dow">${DOW[d.getDay()]}</div>
+        <div class="pw-pill-num">${d.getDate()}</div>
+        ${day.isOut?'<div class="pw-pill-out">out</div>':
+          `<div class="pw-pill-dots">
+            ${!day.skipBreakfast?`<span class="k-meal-marker k-meal-breakfast" aria-label="Breakfast planned" title="Breakfast">B</span>`:''}
+            ${!day.skipLunch?`<span class="k-meal-marker k-meal-lunch" aria-label="Lunch planned" title="Lunch">L</span>`:''}
+            ${!day.skipDinner?`<span class="k-meal-marker k-meal-dinner" aria-label="Dinner planned" title="Dinner">D</span>`:''}
+          </div>`}
+      </div>`;
+    }).join('');
+    pwEl.innerHTML=`<div class="plan-window-card">
+      <div class="pw-top"><div><div class="pw-title">${rng}</div><div class="pw-range">${plan.days.length} day${plan.days.length!==1?'s':''} planned</div></div>
+      <button class="pw-edit-btn" onclick="openDateEditor()">Change →</button></div>
+      <div class="pw-days-row">${pills}</div><p class="k-meal-key"><span class="k-meal-breakfast">B: breakfast</span> · <span class="k-meal-lunch">L: lunch</span> · <span class="k-meal-dinner">D: dinner</span></p>
+    </div>`;
+  } else if(!showDateEditor) {pwEl.innerHTML='';}
+  const todaySec=document.getElementById('today-section');
+  const tidx=plan.days.findIndex(d=>isToday(d.date));
+  const sidx=tidx>=0?tidx:0;
+  const dp=plan.days[sidx];
+  if(dp){
+    const b=getMeal(dp.b),l=getMeal(dp.l),d=getMeal(dp.d);
+    const lbl=tidx>=0?'Today':'Next: '+formatFull(dp.date);
+    if(dp.isOut){
+      todaySec.innerHTML=`<div class="section-label">${lbl}</div><div class="today-card"><div class="today-day-label" style="padding-bottom:14px">${formatFull(dp.date)} · <span style="color:var(--text3);font-weight:400">eating out</span></div></div>`;
+    } else {
+      const rows=[];
+      if(!dp.skipBreakfast&&b) rows.push({slot:'b',meal:b,tag:'',isPrep:false});
+      if(!dp.skipLunch&&l) rows.push({slot:'l',meal:l,tag:lunchTag(dp.lPrep),isPrep:dp.lPrep});
+      if(!dp.skipDinner&&d) rows.push({slot:'d',meal:d,tag:dinnerTag(d)});
+      if(editMode.home){
+        todaySec.innerHTML=`<div class="section-label">${lbl} <span style="font-size:11px;color:var(--amber);font-weight:500">· tap ✎ to swap</span></div>
+        <div class="today-card"><div class="today-day-label">${formatFull(dp.date)}</div>
+        ${rows.map(r=>`<div class="meal-row" onclick="openSwapModal(${sidx},'${r.slot}')">
+
+          <div class="meal-row-content"><div class="meal-row-type">${r.slot==='b'?'Breakfast':r.slot==='l'?'Lunch':'Dinner'}</div><div class="meal-row-name">${r.meal.name}</div></div>
+          ${r.tag}<div class="edit-icon">✎</div></div>`).join('')}
+        </div>`;
+      } else {
+        todaySec.innerHTML=`<div class="section-label">${lbl}</div>
+        <div class="today-card"><div class="today-day-label">${formatFull(dp.date)}</div>
+        ${rows.map(r=>`<div class="meal-row" onclick="openCookMode('${r.meal.id}')">
+
+          <div class="meal-row-content"><div class="meal-row-type">${r.slot==='b'?'Breakfast':r.slot==='l'?'Lunch':'Dinner'}</div><div class="meal-row-name">${r.meal.name}</div></div>
+          ${r.tag}<div class="cook-icon">👨‍🍳</div></div>`).join('')}
+        </div>`;
+      }
+    }
+  }
+  const prepEl=document.getElementById('prep-reminder');
+  const ti=plan.days.findIndex(d=>isToday(d.date));
+  const nxt=ti>=0?plan.days[ti+1]:null;
+  const cur=ti>=0?plan.days[ti]:null;
+  const sameBatch=cur&&nxt&&cur.l===nxt.l&&cur.lPrep&&!cur.skipLunch&&!cur.isOut;
+  if(nxt&&nxt.lPrep&&!nxt.isOut&&!nxt.skipLunch&&!sameBatch){
+    prepEl.classList.add('show');
+    document.getElementById('prep-text').innerHTML=`<strong>Prep tonight:</strong> Make 2 portions of ${getMeal(nxt.l)?.name||'tomorrow\'s lunch'} — ~20 min.`;
+  } else {prepEl.classList.remove('show');}
+}
+
+// ─── PLAN LIST VIEW ──────────────────────────────────────────────
+function renderPlanList(){
+  initPlanIfNeeded();
+  const wt=weekTypes[currentWeek];
+  document.getElementById('plan-header-title').textContent=wt.label;
+  const s=formatShort(plan.startDate),e=formatShort(plan.endDate);
+  document.getElementById('plan-header-sub').textContent=(plan.startDate===plan.endDate?s:s+' – '+e)+' · '+(editMode.plan?'tap Swap to change':'tap a meal to cook');
+  document.getElementById('day-tabs').innerHTML=plan.days.map((day,i)=>{
+    const d=parseDate(day.date);
+    const wknd=isWeekend(day.date);
+    return`<div class="day-tab ${i===activeDay?'active':''} ${isToday(day.date)&&i!==activeDay?'is-today':''} ${wknd&&i!==activeDay?'is-weekend':''}" onclick="selectDay(${i})">
+      <div class="day-tab-dow">${DOW[d.getDay()]}</div>
+      <div class="day-tab-date">${d.getDate()}</div>
+      <div class="day-tab-dot" style="background:${i===activeDay?'rgba(255,255,255,.5)':'var(--cream3)'}"></div>
+    </div>`;
+  }).join('');
+  renderDayDetail(activeDay);
+}
+function selectDay(idx){activeDay=idx;renderPlanList();}
+
+function renderDayDetail(idx){
+  if(!plan||!plan.days[idx]){document.getElementById('day-detail').innerHTML='';return;}
+  const dp=plan.days[idx];
+  const b=getMeal(dp.b),l=getMeal(dp.l),d=getMeal(dp.d);
+  const nxt=plan.days[idx+1];
+  const sameBatch=nxt&&dp.l===nxt.l&&dp.lPrep&&!dp.skipLunch&&!dp.isOut;
+  const prepBanner=nxt&&nxt.lPrep&&!nxt.isOut&&!nxt.skipLunch&&!sameBatch?
+    `<div class="prep-night-banner">🌙 <strong>Prep tonight:</strong> Make 2 portions of ${getMeal(nxt.l)?.name||"tomorrow's lunch"} — ~20 min.</div>`:'';
+  const dateLbl=formatFull(dp.date)+(isToday(dp.date)?' · today':'')+(isWeekend(dp.date)?' · weekend':'');
+  const wknd=isWeekend(dp.date);
+
+  if(dp.isOut){
+    document.getElementById('day-detail').innerHTML=`
+      <div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">${dateLbl}</div>
+      <div class="day-detail-card"><div class="recipe-link-row" style="cursor:default">
+        <div class="rr-icon out-icon">🍽️</div>
+        <div class="rr-body"><div class="rr-label">Eating out</div><div class="rr-name">No meals planned for this day</div></div>
+        ${editMode.plan?`<button class="edit-save-btn" onclick="toggleDayOut(${idx})">Un-mark</button>`:''}
+      </div></div>
+      ${editMode.plan?`<button onclick="toggleDayOut(${idx})" style="margin-top:8px;width:100%;padding:9px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:#fff;color:var(--text2)">Mark as eating out: off</button>`:''}`;
+    return;
+  }
+
+  const rows=[];
+  if(!dp.skipBreakfast&&b) rows.push({slot:'b',meal:b,label:'Breakfast',tag:'',extra:''});
+  if(!dp.skipLunch&&l) rows.push({slot:'l',meal:l,label:`Lunch · ${dp.lPrep?'prepped':'cook at lunch'}`,tag:'',extra:''});
+  else if(dp.skipLunch) rows.push(null);
+  if(!dp.skipDinner&&d) rows.push({slot:'d',meal:d,label:`Dinner · ${d.ptype||''}`,tag:'',extra:''});
+
+  if(editMode.plan){
+    const mealRows=rows.filter(Boolean).map(r=>`
+      <div class="edit-meal-row">
+        <div class="rr-icon ${getIconCls(r.meal)}">${getEmoji(r.meal)}</div>
+        <div style="flex:1;min-width:0"><div class="edit-rr-label">${r.label}</div><div style="font-size:13px;color:var(--text)">${r.meal.name}</div></div>
+        <button class="edit-save-btn" onclick="openSwapModal(${idx},'${r.slot}')">Swap</button>
+      </div>`).join('');
+    const weekendCtrls=wknd?`<div style="display:flex;gap:6px;margin-top:8px">
+      <button onclick="toggleSkipBreakfast(${idx})" style="flex:1;padding:8px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:${dp.skipBreakfast?'var(--amber)':'#fff'};color:${dp.skipBreakfast?'#fff':'var(--text2)'}">
+        ${dp.skipBreakfast?'Breakfast skipped ✓':'Skip breakfast'}
+      </button>
+      <button onclick="toggleSkipLunch(${idx})" style="flex:1;padding:8px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:${dp.skipLunch?'var(--amber)':'#fff'};color:${dp.skipLunch?'#fff':'var(--text2)'}">
+        ${dp.skipLunch?'Lunch skipped ✓':'Skip lunch'}
+      </button>
+      <button onclick="toggleSkipDinner(${idx})" style="flex:1;padding:8px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:${dp.skipDinner?'var(--amber)':'#fff'};color:${dp.skipDinner?'#fff':'var(--text2)'}">
+        ${dp.skipDinner?'Dinner skipped ✓':'Skip dinner'}
+      </button>
+    </div>
+    <button onclick="toggleDayOut(${idx})" style="margin-top:6px;width:100%;padding:8px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:#fff;color:var(--text2)">Mark whole day as eating out</button>`:
+    `<button onclick="toggleDayOut(${idx})" style="margin-top:8px;width:100%;padding:8px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:#fff;color:var(--text2)">Mark as eating out</button>`;
+    document.getElementById('day-detail').innerHTML=`
+      <div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">${dateLbl}</div>
+      <div class="day-detail-card">${mealRows}</div>${weekendCtrls}${prepBanner}`;
+  } else {
+    const mealRows=rows.filter(Boolean).map(r=>`
+      <div class="recipe-link-row" onclick="openCookMode('${r.meal.id}')">
+        <div class="rr-icon ${getIconCls(r.meal)}">${getEmoji(r.meal)}</div>
+        <div class="rr-body"><div class="rr-label">${r.label}</div><div class="rr-name">${r.meal.name}</div><div class="rr-meta">${r.meal.protein||''} protein${r.meal.fiber?' · '+r.meal.fiber+' fiber':''} · ${r.meal.note||''}</div></div>
+        <div class="cook-icon">👨‍🍳</div>
+      </div>`).join('');
+    const skippedNote=(dp.skipBreakfast||dp.skipLunch||dp.skipDinner)?`<div style="padding:10px 15px;font-size:12px;color:var(--text3)">${[dp.skipBreakfast?'Breakfast skipped':null,dp.skipLunch?'Lunch skipped':null,dp.skipDinner?'Dinner skipped':null].filter(Boolean).join(' · ')}</div>`:'';
+    document.getElementById('day-detail').innerHTML=`
+      <div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">${dateLbl}</div>
+      <div class="day-detail-card">${mealRows}${skippedNote}</div>${prepBanner}`;
+  }
+}
+
+function toggleDayOut(idx){plan.days[idx].isOut=!plan.days[idx].isOut;save();renderDayDetail(idx);renderHome();renderCalendar();renderGrocery();}
+function toggleSkipBreakfast(idx){plan.days[idx].skipBreakfast=!plan.days[idx].skipBreakfast;save();renderDayDetail(idx);renderHome();renderCalendar();renderGrocery();}
+function toggleSkipLunch(idx){plan.days[idx].skipLunch=!plan.days[idx].skipLunch;save();renderDayDetail(idx);renderHome();renderCalendar();renderGrocery();}
+function toggleSkipDinner(idx){plan.days[idx].skipDinner=!plan.days[idx].skipDinner;save();renderDayDetail(idx);renderHome();renderCalendar();renderGrocery();}
+
+// ─── CALENDAR VIEW ───────────────────────────────────────────────
+function calChangeMonth(dir){calMonth+=dir;if(calMonth>11){calMonth=0;calYear++;}if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+
+function renderCalendar(){
+  document.getElementById('cal-month-label').textContent=MONTHS[calMonth]+' '+calYear;
+  const firstDow=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const planMap={};
+  (plan?.days||[]).forEach(day=>{planMap[day.date]=day;});
+
+  let html='';
+  for(let i=0;i<firstDow;i++) html+='<div class="cal-cell empty"></div>';
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dow=new Date(calYear,calMonth,d).getDay();
+    const wknd=dow===0||dow===6;
+    const dp=planMap[ds];
+    const isTdy=isToday(ds);
+    const isActive=calActiveDate===ds;
+    let inner=`<div class="cal-num">${d}</div>`;
+    if(dp){
+      if(dp.isOut){
+        inner+=`<div class="cal-out-label">out</div>`;
+      } else {
+        const b=getMeal(dp.b),l=getMeal(dp.l),din=getMeal(dp.d);
+        inner+=`<div class="cal-dots">`;
+        if(!dp.skipBreakfast&&b) inner+=`<div class="cal-dot-row"><span class="k-cal-meal k-meal-breakfast" aria-label="Breakfast" title="Breakfast">B</span><div class="cal-meal-name">${b.name.split(' ').slice(0,2).join(' ')}</div></div>`;
+        if(!dp.skipLunch&&l) inner+=`<div class="cal-dot-row"><span class="k-cal-meal k-meal-lunch" aria-label="Lunch" title="Lunch">L</span><div class="cal-meal-name">${l.name.split(' ').slice(0,2).join(' ')}</div></div>`;
+        if(!dp.skipDinner&&din) inner+=`<div class="cal-dot-row"><span class="k-cal-meal k-meal-dinner" aria-label="Dinner" title="Dinner">D</span><div class="cal-meal-name">${din.name.split(' ').slice(0,2).join(' ')}</div></div>`;
+        inner+=`</div>`;
+      }
+    }
+    const cls=['cal-cell',dp?'in-plan':'',wknd?'weekend-cell':'',isTdy?'today':'',isActive?'active-cell':''].filter(Boolean).join(' ');
+    html+=`<div class="${cls}" onclick="calTapDay('${ds}')">${inner}</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=html;
+  if(calActiveDate) renderCalDetail(calActiveDate);
+}
+
+function calTapDay(ds){
+  calActiveDate=calActiveDate===ds?null:ds;
+  renderCalendar();
+  if(!calActiveDate){document.getElementById('cal-detail-panel').classList.remove('show');return;}
+  renderCalDetail(ds);
+}
+
+function renderCalDetail(ds){
+  const dp=(plan?.days||[]).find(d=>d.date===ds);
+  const panel=document.getElementById('cal-detail-panel');
+  document.getElementById('cal-detail-date').textContent=formatFull(ds);
+  if(!dp){document.getElementById('cal-detail-content').innerHTML=`<div style="font-size:13px;color:var(--text3)">Not in current plan.</div>`;panel.classList.add('show');return;}
+  if(dp.isOut){document.getElementById('cal-detail-content').innerHTML=`<div style="font-size:13px;color:var(--text3)">Eating out — no meals planned.</div>`;panel.classList.add('show');return;}
+  const rows=[];
+  const b=getMeal(dp.b),l=getMeal(dp.l),d=getMeal(dp.d);
+  if(!dp.skipBreakfast&&b) rows.push({label:'Breakfast',meal:b});
+  if(!dp.skipLunch&&l) rows.push({label:`Lunch · ${dp.lPrep?'prepped':'cook'}`,meal:l});
+  if(!dp.skipDinner&&d) rows.push({label:`Dinner`,meal:d});
+  document.getElementById('cal-detail-content').innerHTML=rows.map(r=>`
+    <div class="recipe-link-row" onclick="openCookMode('${r.meal.id}')" style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;">
+      <div class="rr-icon ${getIconCls(r.meal)}" style="width:30px;height:30px;font-size:13px">${getEmoji(r.meal)}</div>
+      <div style="flex:1;min-width:0"><div class="rr-label">${r.label}</div><div class="rr-name" style="font-size:13px">${r.meal.name}</div></div>
+      <div class="cook-icon">👨‍🍳</div>
+    </div>`).join('');
+  panel.classList.add('show');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ─── GROCERY ────────────────────────────────────────────────────
+function renderGrocery(){
+  initPlanIfNeeded();
+  const s=formatShort(plan.startDate),e=formatShort(plan.endDate);
+  document.getElementById('grocery-sub').textContent=(plan.startDate===plan.endDate?s:s+' – '+e)+' · trimmed to your plan';
+  const sections=derivedGroceryList();
+  const keys=Object.keys(sections);
+  if(!keys.length){document.getElementById('grocery-sections').innerHTML=`<div style="padding:30px 20px;text-align:center;font-size:13px;color:var(--text3);line-height:1.6">No meals planned.<br>Set a window on the home screen.</div>`;return;}
+  let total=0,checked=0;
+  document.getElementById('grocery-sections').innerHTML=keys.map(section=>{
+    const items=sections[section];total+=items.length;
+    const rows=items.map((item,i)=>{
+      const key=currentWeek+'_'+item.item;
+      const isChk=!!checkedItems[key];if(isChk) checked++;
+      if(editMode.grocery){
+        return`<div class="grocery-item ${isChk?'checked-item':''}">
+          <div class="grocery-item-cz" onclick="toggleItem('${key}',this.closest('.grocery-item'))">
+            <div class="grocery-check ${isChk?'checked':''}"><span class="check-mark">✓</span></div>
+            <div class="grocery-item-tw">
+              <input class="grocery-item-name-input" value="${item.item}">
+              <input class="grocery-item-note-input" value="${item.note||''}" placeholder="Note...">
+            </div>
+          </div>
+          <button class="delete-item-btn" onclick="deleteCustomGrocery('${section}',${i})">×</button>
+        </div>`;
+      }
+      return`<div class="grocery-item ${isChk?'checked-item':''}" onclick="toggleItem('${key}',this)">
+        <div class="grocery-item-cz">
+          <div class="grocery-check ${isChk?'checked':''}"><span class="check-mark">✓</span></div>
+          <div class="grocery-item-tw"><div class="grocery-item-text">${item.item}</div>${item.note?`<div class="grocery-item-note">${item.note}</div>`:''}</div>
+        </div>
+      </div>`;
+    }).join('');
+    const addRow=editMode.grocery?`<div class="add-item-row"><input class="add-item-input" placeholder="Add to ${section}..." id="gadd-${section.replace(/\W/g,'_')}"><button class="add-item-submit" onclick="addCustomGrocery('${section}','gadd-${section.replace(/\W/g,'_')}')">Add</button></div>`:'';
+    return`<div class="grocery-section"><div class="grocery-section-hd">${section}</div><div class="grocery-list">${rows}${addRow}</div></div>`;
+  }).join('');
+  const pct=total?Math.round(checked/total*100):0;
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-text').textContent=checked+' of '+total;
+}
+function toggleItem(key,el){
+  checkedItems[key]=!checkedItems[key];if(!checkedItems[key]) delete checkedItems[key];save();
+  el.classList.toggle('checked-item',!!checkedItems[key]);
+  el.querySelector('.grocery-check')?.classList.toggle('checked',!!checkedItems[key]);
+  const sections=derivedGroceryList();let t=0,c=0;
+  Object.values(sections).forEach(items=>items.forEach(({item})=>{t++;if(checkedItems[currentWeek+'_'+item])c++;}));
+  const pct=t?Math.round(c/t*100):0;
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-text').textContent=c+' of '+t;
+}
+function addCustomGrocery(section,inputId){
+  const input=document.getElementById(inputId);const val=input.value.trim();if(!val) return;
+  const k=currentWeek+'_custom';if(!customGrocery[k]) customGrocery[k]=[];
+  customGrocery[k].push({item:val,note:''});input.value='';save();renderGrocery();
+}
+function deleteCustomGrocery(section,idx){
+  if(section==='My additions'){const k=currentWeek+'_custom';if(customGrocery[k]){customGrocery[k].splice(idx,1);save();renderGrocery();}}
+}
+
+// ─── RECIPES SCREEN ──────────────────────────────────────────────
+function setRecipeFilter(f){
+  recipeFilter=f;
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  renderRecipes();
+}
+
+function toggleAddRecipeForm(){
+  showAddRecipeForm=!showAddRecipeForm;
+  renderAddRecipeForm();
+}
+
+function renderAddRecipeForm(){
+  const el=document.getElementById('add-recipe-form-wrap');
+  if(!showAddRecipeForm){el.innerHTML='';return;}
+  el.innerHTML=`<div class="add-recipe-form">
+    <div class="arf-title">Add a recipe</div>
+    <div class="arf-row"><div class="arf-label">Recipe name</div><input class="arf-input" id="arf-name" placeholder="e.g. Miso glazed chicken thighs"></div>
+    <div class="arf-row"><div class="arf-label">URL (optional)</div><input class="arf-input" id="arf-url" placeholder="https://..."></div>
+    <div class="arf-row arf-row-2">
+      <div><div class="arf-label">Meal type</div>
+        <select class="arf-select" id="arf-type">
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner" selected>Dinner</option>
+        </select>
+      </div>
+      <div><div class="arf-label">Protein type</div>
+        <select class="arf-select" id="arf-ptype">
+          <option value="chicken">Chicken</option>
+          <option value="salmon">Salmon</option>
+          <option value="shrimp">Shrimp</option>
+          <option value="veg">Plant-based</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="arf-row arf-row-2">
+      <div><div class="arf-label">Protein</div><input class="arf-input" id="arf-protein" placeholder="e.g. ~35g"></div>
+      <div><div class="arf-label">Fiber</div><input class="arf-input" id="arf-fiber" placeholder="e.g. ~6g"></div>
+    </div>
+    <div class="arf-row">
+      <div class="arf-label">Notes</div>
+      <input class="arf-input" id="arf-note" placeholder="e.g. 30 min, sheet pan">
+    </div>
+    <div class="arf-row">
+      <div class="arf-label">Lunch type</div>
+      <select class="arf-select" id="arf-prep">
+        <option value="false">Cook at lunch / fresh</option>
+        <option value="true">Prepped ahead (reheats well)</option>
+      </select>
+    </div>
+    <div class="arf-note">💡 Paste a URL and ask Claude in the project chat to fill in ingredients + steps for cook mode — then copy the result back here.</div>
+    <div class="arf-actions">
+      <button class="arf-btn secondary" onclick="toggleAddRecipeForm()">Cancel</button>
+      <button class="arf-btn primary" onclick="saveCustomRecipe()">Save recipe</button>
+    </div>
+  </div>`;
+}
+
+function saveCustomRecipe(){
+  const name=document.getElementById('arf-name').value.trim();
+  if(!name) return;
+  const id='cu_'+Date.now();
+  const recipe={
+    id,name,
+    url:document.getElementById('arf-url').value.trim()||'#',
+    type:document.getElementById('arf-type').value,
+    ptype:document.getElementById('arf-ptype').value,
+    protein:document.getElementById('arf-protein').value.trim()||'—',
+    fiber:document.getElementById('arf-fiber').value.trim()||'—',
+    note:document.getElementById('arf-note').value.trim()||'',
+    prep:document.getElementById('arf-prep').value==='true',
+    isCustom:true,
+    ingredients:[],
+    steps:[],
+    grocery:[]
+  };
+  customRecipes.push(recipe);save();
+  showAddRecipeForm=false;renderAddRecipeForm();
+  renderRecipes();
+}
+
+function deleteCustomRecipe(id){
+  customRecipes=customRecipes.filter(r=>r.id!==id);save();renderRecipes();
+}
+
+function renderRecipes(){
+  renderAddRecipeForm();
+  const allMeals=getAllMeals();
+  const filtered=Object.values(allMeals).filter(m=>{
+    if(recipeFilter==='all') return true;
+    if(recipeFilter==='custom') return m.isCustom;
+    return m.type===recipeFilter;
+  });
+  const typeColors={breakfast:'background:var(--cream2);color:var(--text2)',lunch_prep:'background:var(--green-light);color:var(--green)',lunch_cook:'background:var(--amber-light);color:var(--amber)',dinner_salmon:'background:var(--red-light);color:var(--red)',dinner_shrimp:'background:var(--blue-light);color:var(--blue)',dinner_chicken:'background:var(--amber-light);color:var(--amber)',custom:'background:var(--teal-light);color:var(--teal)'};
+  function getTagStyle(m){
+    if(m.isCustom) return typeColors.custom;
+    if(m.type==='breakfast') return typeColors.breakfast;
+    if(m.type==='lunch') return m.prep?typeColors.lunch_prep:typeColors.lunch_cook;
+    if(m.ptype==='salmon') return typeColors.dinner_salmon;
+    if(m.ptype==='shrimp') return typeColors.dinner_shrimp;
+    return typeColors.dinner_chicken;
+  }
+  function getTagLabel(m){
+    if(m.type==='breakfast') return 'Breakfast';
+    if(m.type==='lunch') return m.prep?'Lunch · prepped':'Lunch · cook';
+    return 'Dinner · '+(m.ptype||'');
+  }
+  document.getElementById('recipe-cards').innerHTML=filtered.map(m=>`
+    <div class="recipe-card" data-meal-id="${m.id}">
+      <div class="rc-top">
+        <div class="rc-icon ${getIconCls(m)}">${getEmoji(m)}</div>
+        <div class="rc-body">
+          <div class="rc-name">${m.name}</div>
+          <div class="rc-tags">
+            <span class="rc-tag" style="${getTagStyle(m)}">${getTagLabel(m)}</span>
+            ${m.isCustom?'<span class="rc-tag" style="background:var(--teal-light);color:var(--teal)">my recipe</span>':''}
+          </div>
+          <div class="rc-meta">${m.protein||''} protein${m.fiber?' · '+m.fiber+' fiber':''} · ${m.note||''}</div>
+        </div>
+      </div>
+      <div class="rc-actions">
+        <button class="rc-cook" onclick="openCookMode('${m.id}')">Start cooking</button>
+        ${m.url&&m.url!=='#'?`<a class="rc-link" href="${m.url}" target="_blank">Recipe ↗</a>`:''}
+        ${m.isCustom?`<button class="rc-delete" onclick="deleteCustomRecipe('${m.id}')">Remove</button>`:''}
+      </div>
+    </div>`).join('');
+}
+
+// ─── RENDER ALL ──────────────────────────────────────────────────
+function renderAll(){
+  renderHome();
+  renderPlanList();
+  renderCalendar();
+  renderGrocery();
+  renderRecipes();
+}
+initPlanIfNeeded();
+renderAll();
+</script>
+<script>
+"use strict";
+const kitchen = (() => {
+    function el(id) { const node = document.getElementById(id); if (!node)
+        throw new Error(`Missing interface element: ${id}`); return node; }
+    function input(id) { const node = el(id); if (node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement || node instanceof HTMLSelectElement)
+        return node; throw new Error(`Missing input: ${id}`); }
+    function esc(text) { return text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char] ?? char)); }
+    function record(value) { return value !== undefined && value !== null && typeof value === 'object' && !Array.isArray(value); }
+    function load(key) { try {
+        const value = JSON.parse(localStorage.getItem(key) ?? 'null');
+        return value;
+    }
+    catch {
+        return null;
+    } }
+    function store(key, value) { try {
+        localStorage.setItem(key, value);
+        return true;
+    }
+    catch {
+        toast('Could not save. Your browser storage may be full. Export a backup.');
+        return false;
+    } }
+    const servingOverrides = {};
+    const storedServings = load('kitchen.servings.v1');
+    if (record(storedServings))
+        for (const [id, count] of Object.entries(storedServings))
+            if (typeof count === 'number' && Number.isInteger(count) && count > 0 && count <= 100)
+                servingOverrides[id] = count;
+    function servingCount(meal) { return servingOverrides[meal.id] ?? meal.servings ?? (meal.id.startsWith('go_') ? 2 : null); }
+    function servingLabel(meal) { const count = servingCount(meal); return count === null ? 'Servings not specified' : `Makes ${count} ${count === 1 ? 'serving' : 'servings'}${meal.id.startsWith('go_') && count === 2 ? ' (dinner + lunch)' : ''}`; }
+    function showServings(meal) { el('cook-meta-row').textContent = servingLabel(meal); input('k-servings-count').value = String(servingCount(meal) ?? ''); }
+    let toastTimeout = 0;
+    function toast(text) { el('k-toast').textContent = text; window.clearTimeout(toastTimeout); toastTimeout = window.setTimeout(() => { el('k-toast').textContent = ''; }, 5500); }
+    const defaultPreferences = [
+        { kind: 'Avoid', text: 'Peanuts and peanut-based ingredients; cilantro; bell peppers; spicy peppers and chili heat; olives; tuna; cherry tomatoes; croutons (remove or substitute when useful).' },
+        { kind: 'Flavor', text: 'Black pepper is welcome. Smoked paprika, not hot. Small amounts of rice vinegar and Dijon are fine; avoid vinegar-forward dressings and honey-mustard flavors.' },
+        { kind: 'Love', text: 'Asian flavors, cold breakfasts, crunchy lunches. Japanese barbecue chicken or salmon with rice and a vegetable is a weekly go-to.' },
+        { kind: 'Routine', text: 'Substantial weekday lunches prepared ahead; dinner leftovers welcome. Quick Tuesday and Thursday dinners.' },
+        { kind: 'Practical', text: 'Cook for one, reuse ingredients, prefer convenient sauces. Confident cook with oven, stove, air fryer, microwave and rice cooker.' }
+    ];
+    const storedPreferences = load('kitchen.preferences.v1');
+    let preferences = Array.isArray(storedPreferences) ? storedPreferences.flatMap(item => record(item) && typeof item.kind === 'string' && typeof item.text === 'string' ? [{ kind: item.kind, text: item.text }] : []) : defaultPreferences;
+    if (!preferences.some(preference => preference.kind === 'Avoid' && /\bcroutons?\b/i.test(preference.text))) {
+        preferences.push({ kind: 'Avoid', text: 'Croutons: remove from recipes or substitute a suitable ingredient when useful.' });
+        store('kitchen.preferences.v1', JSON.stringify(preferences));
+    }
+    function isApprovedPlan() { return plan.startDate === '2026-12-08' && plan.endDate === '2026-12-13'; }
+    const approvedRecipeIds = ['b4', 'b5', 'l6', 'd1', 'd7', 'd9', 'd10', 'd11'];
+    if (isApprovedPlan() && storedPlanVersion !== BAKED_PLAN_VERSION) {
+        for (const id of approvedRecipeIds)
+            delete servingOverrides[id];
+        store('kitchen.servings.v1', JSON.stringify(servingOverrides));
+    }
+    const storedRequests = load('kitchen.requests.v1');
+    let requests = Array.isArray(storedRequests) ? storedRequests.flatMap(item => record(item) && typeof item.id === 'string' && typeof item.url === 'string' && typeof item.text === 'string' && typeof item.note === 'string' && typeof item.created === 'string' ? [{ id: item.id, url: item.url, text: item.text, note: item.note, created: item.created }] : []) : [];
+    const timers = [];
+    const storedTimers = load('kitchen.timers.v1');
+    if (Array.isArray(storedTimers))
+        for (const item of storedTimers) {
+            if (record(item) && typeof item.key === 'string' && typeof item.title === 'string' && (typeof item.end === 'number' || item.end === null) && typeof item.remaining === 'number' && typeof item.duration === 'number')
+                timers.push({ key: item.key, title: item.title, end: item.end, remaining: item.remaining, duration: item.duration });
+        }
+    let editingPreference = null;
+    let currentMealId = '';
+    let returnFocus = null;
+    let wake = null;
+    let wantsWake = false;
+    let draftPlan = null;
+    const iconPaths = { home: 'M3 10 12 3l9 7v11H3ZM9 21v-8h6v8', plan: 'M8 2v4m8-4v4M3 9h18M4 4h16v18H4Z', grocery: 'm3 3 2 2 3 12h11l3-9H6M9 21h.01M18 21h.01', recipes: 'M12 5c-3-3-7-2-10-1v16c3-1 7-2 10 1m0-16c3-3 7-2 10-1v16c-3-1-7-2-10 1Zm0 0v16', preferences: 'M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6' };
+    function icon(name) { return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${iconPaths[name] ?? ''}" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+    function installShell() {
+        document.querySelector('.home-title')?.replaceChildren();
+        const heading = document.querySelector('.home-title');
+        if (heading)
+            heading.innerHTML = 'Meal planner';
+        const homeHeader = document.querySelector('.home-header');
+        homeHeader?.insertAdjacentHTML('beforeend', '<div class="home-actions"><button class="k-button primary" data-k="plan">New plan</button><button class="k-button" data-k="request">+ Add a recipe</button></div>');
+        document.querySelector('.home-body')?.insertAdjacentHTML('afterbegin', '<div id="k-plan-age" class="k-note"></div>');
+        const labels = { home: 'Kitchen', plan: 'Plan', grocery: 'Shop', recipes: 'Recipes' };
+        for (const [name, label] of Object.entries(labels))
+            el(`nav-${name}`).innerHTML = `<div class="nav-icon">${icon(name)}</div><div>${label}</div>`;
+        document.querySelector('.bottom-nav')?.insertAdjacentHTML('beforeend', `<button class="nav-btn" id="nav-preferences" onclick="showScreen('preferences')"><div class="nav-icon">${icon('preferences')}</div><div>Preferences</div></button>`);
+        const sub = document.querySelector('.recipes-sub');
+        if (sub)
+            sub.textContent = 'Saved recipes and adaptations.';
+        document.querySelector('.recipes-filter-row')?.insertAdjacentHTML('beforebegin', '<div class="k-search"><label for="k-search" class="k-eyebrow">Search recipes</label><input id="k-search" type="search" placeholder="Search recipe names and notes"></div>');
+        document.querySelector('.recipes-header')?.insertAdjacentHTML('beforeend', '<div class="k-inline"><button class="k-button primary" data-k="request">+ Recipe or video</button></div>');
+        document.querySelector('.plan-header')?.insertAdjacentHTML('beforeend', '<div class="k-inline"><button class="k-button primary" data-k="plan">Build a new plan</button></div>');
+        document.querySelector('.add-recipe-btn')?.setAttribute('hidden', '');
+        document.body.insertAdjacentHTML('beforeend', `<div class="screen" id="screen-preferences"><header class="k-page-header"><h1>Preferences</h1><p class="k-note">Food preferences and recipe requests.</p></header><section class="k-panel"><h2>Food preferences</h2><p class="k-note">These stay in this browser and travel with recipe requests you copy. Saved recipes remain yours to review.</p><ul class="k-list" id="k-preferences"></ul><form id="k-preference-form" class="k-form" style="margin-top:24px"><label>What kind of preference?<select id="k-pref-kind"><option>Love</option><option>Avoid</option><option>Flavor</option><option>Routine</option><option>Practical</option></select></label><label>Your preference<textarea id="k-pref-text" required maxlength="1500" rows="3" placeholder="For example: keep dressings separate so lunch stays crunchy"></textarea></label><button class="k-button primary" type="submit">Save preference</button></form></section><section class="k-panel"><h2>Recipe inbox</h2><p class="k-note">Save a link now. Copy a request to this chat to have it adapted. Automatic processing is not connected yet.</p><button class="k-button sun" data-k="request">+ Add a recipe or video</button><ul class="k-list" id="k-requests"></ul></section><section class="k-panel"><h2>Backup</h2><p class="k-note">Download your recipes, plan, preferences and cooking progress. Browser data does not automatically sync across devices.</p><div class="k-inline"><button class="k-button" data-k="backup">Download backup</button></div></section></div><div id="k-toast" class="k-toast" role="status" aria-live="polite"></div>
+    <dialog class="k-dialog" id="k-request-dialog"><div class="k-dialog-top"><h2>Add a recipe</h2><button class="k-button small" data-k="close-request" aria-label="Close recipe form">Close</button></div><p class="k-note">Save a recipe or video link with any changes you want.</p><form class="k-form" id="k-request-form"><label>Recipe or video link<input id="k-request-url" type="url" placeholder="https://…" maxlength="3000"></label><label>Recipe text or video notes (optional)<textarea id="k-request-text" rows="5" maxlength="30000" placeholder="Ingredients, steps, captions, or what caught your eye"></textarea></label><label>Notes or requested changes (optional)<textarea id="k-request-note" rows="2" maxlength="3000" placeholder="Love the crispy chicken; could this work for lunch?"></textarea></label><p id="k-request-status" class="k-status" role="status"></p><button class="k-button primary" type="submit">Save to recipe inbox</button><p class="k-note">This saves a request, not a finished recipe. Copy it from your inbox and send it to this chat for adaptation.</p></form></dialog>
+    <dialog class="k-dialog" id="k-plan-dialog"><div class="k-dialog-top"><h2>New plan</h2><button class="k-button small" data-k="close-plan">Close</button></div><p class="k-note">A local draft from your saved recipes, favoring ready-ahead lunches and shared ingredients. Review it before replacing your plan.</p><form id="k-plan-form" class="k-form"><div class="k-grid2"><label>Start<input id="k-plan-start" type="date" required></label><label>Through<input id="k-plan-end" type="date" required></label></div><label>Ingredients to use up<input id="k-plan-use" placeholder="Chicken, broccoli, cucumber…" maxlength="1000"></label><div class="k-grid2"><label>Your barbecue bowl<select id="k-plan-protein"><option value="chicken">Chicken</option><option value="salmon">Salmon</option><option value="none">Skip this time</option></select></label><label>Vegetable for the bowl<input id="k-plan-veg" value="Broccoli" required maxlength="100"></label></div><label class="k-checkbox"><input id="k-plan-leftovers" type="checkbox" checked>Use the barbecue bowl for next-day lunch</label><fieldset style="border:1px solid var(--border);border-radius:14px;padding:14px"><legend>Weekend meals</legend><label class="k-checkbox"><input id="k-plan-weekend-breakfast" type="checkbox" checked>Breakfast at home</label><label class="k-checkbox"><input id="k-plan-weekend-lunch" type="checkbox" checked>Lunch at home</label><label class="k-checkbox"><input id="k-plan-weekend-dinner" type="checkbox" checked>Dinner at home</label><p class="k-note">You can adjust each day after saving.</p></fieldset><p id="k-plan-status" class="k-status" role="status"></p><button class="k-button primary" type="submit">Preview my plan</button></form><div id="k-plan-preview" class="k-plan-preview"></div><div class="k-inline"><button class="k-button primary" data-k="accept-plan" id="k-accept-plan" hidden>Use this plan</button><button class="k-button" data-k="copy-plan">Copy planning request for chat</button></div></dialog>`);
+        const cookOverlay = el('cook-overlay');
+        cookOverlay.setAttribute('role', 'dialog');
+        cookOverlay.setAttribute('aria-modal', 'true');
+        cookOverlay.setAttribute('aria-labelledby', 'cook-title');
+        document.querySelector('.cook-header')?.insertAdjacentHTML('afterend', '<div class="k-cook-toolbar"><span id="k-cook-progress" class="k-progress"></span><button class="k-button small" data-k="wake" id="k-wake">Keep screen awake</button><button class="k-button small" data-k="reset-cook">Start fresh</button></div><div class="k-banner" id="k-timer-banner" role="status" hidden></div>');
+        document.querySelector('.k-cook-toolbar')?.insertAdjacentHTML('afterend', '<form id="k-servings-form" class="k-servings-form"><label for="k-servings-count">Recipe servings</label><input id="k-servings-count" type="number" min="1" max="100" step="1" required placeholder="Not specified"><button type="submit" class="k-button small">Save servings</button><p class="k-note">For the ingredient amounts shown. Changing this number does not scale the recipe.</p></form>');
+        el('k-servings-form').addEventListener('submit', event => { event.preventDefault(); const count = Number(input('k-servings-count').value); const meal = getMeal(currentMealId); if (!meal || !Number.isInteger(count) || count < 1 || count > 100)
+            return; const next = { ...servingOverrides, [currentMealId]: count }; if (store('kitchen.servings.v1', JSON.stringify(next))) {
+            servingOverrides[currentMealId] = count;
+            showServings(meal);
+            filterCards();
+            toast('Serving count saved for this recipe. Ingredient amounts are unchanged.');
+        } });
+        el('k-search').addEventListener('input', filterCards);
+        document.querySelector('.recipe-cards') && new MutationObserver(filterCards).observe(el('recipe-cards'), { childList: true });
+        el('k-preference-form').addEventListener('submit', event => { event.preventDefault(); const text = input('k-pref-text').value.trim(); if (!text)
+            return; const replacement = { kind: input('k-pref-kind').value, text }; const next = editingPreference === null ? [...preferences, replacement] : preferences.map((pref, index) => index === editingPreference ? replacement : pref); if (store('kitchen.preferences.v1', JSON.stringify(next))) {
+            preferences = next;
+            editingPreference = null;
+            input('k-pref-text').value = '';
+            renderPreferences();
+            toast('Preference saved. Include it in your next adaptation.');
+        } });
+        el('k-request-form').addEventListener('submit', saveRequest);
+        el('k-plan-form').addEventListener('submit', event => { event.preventDefault(); previewPlan(); });
+        document.addEventListener('click', handleAction);
+        document.addEventListener('keydown', event => { if (!el('cook-overlay').classList.contains('show'))
+            return; if (event.key === 'Escape')
+            closeCookMode(); if (event.key === 'Tab') {
+            const focusable = Array.from(el('cook-overlay').querySelectorAll('button,a[href]')).filter(node => node instanceof HTMLElement && node.getClientRects().length > 0);
+            const first = focusable[0], last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first && last instanceof HTMLElement) {
+                event.preventDefault();
+                last.focus();
+            }
+            else if (!event.shiftKey && document.activeElement === last && first instanceof HTMLElement) {
+                event.preventDefault();
+                first.focus();
+            }
+        } });
+        for (const id of ['k-plan-start', 'k-plan-end', 'k-plan-use', 'k-plan-protein', 'k-plan-veg', 'k-plan-leftovers', 'k-plan-weekend-breakfast', 'k-plan-weekend-lunch', 'k-plan-weekend-dinner'])
+            el(id).addEventListener('input', invalidateDraft);
+        document.addEventListener('visibilitychange', () => { tick(); if (document.visibilityState === 'visible' && wantsWake)
+            void acquireWake(); });
+        renderPreferences();
+        renderRequests();
+        updateAge();
+    }
+    function filterCards() {
+        const query = input('k-search').value.toLowerCase();
+        for (const card of el('recipe-cards').children) {
+            if (!(card instanceof HTMLElement))
+                continue;
+            const meal = card.dataset.mealId ? getMeal(card.dataset.mealId) : null;
+            if (meal) {
+                const meta = card.querySelector('.rc-meta');
+                if (meta)
+                    meta.textContent = [meal.protein ? meal.protein + ' protein' : '', meal.fiber ? meal.fiber + ' fiber' : '', meal.note ?? ''].filter(Boolean).join(' · ');
+                let label = card.querySelector('.rc-servings');
+                if (!label) {
+                    label = document.createElement('p');
+                    label.className = 'rc-servings';
+                    card.querySelector('.rc-name')?.insertAdjacentElement('afterend', label);
+                }
+                label.textContent = servingLabel(meal);
+            }
+            card.hidden = !card.textContent?.toLowerCase().includes(query);
+        }
+    }
+    function renderPreferences() { el('k-preferences').innerHTML = preferences.map((pref, index) => `<li><span class="k-pill">${esc(pref.kind)}</span><p>${esc(pref.text)}</p><div class="k-inline"><button class="k-button small" data-k="edit-pref" data-index="${index}">Edit</button><button class="k-button small danger" data-k="remove-pref" data-index="${index}">Remove</button></div></li>`).join(''); }
+    function renderRequests() { el('k-requests').innerHTML = requests.map((request, index) => `<li class="k-request"><span class="k-pill">Awaiting adaptation</span><p>${esc(request.note || request.text.slice(0, 110) || request.url)}</p>${request.url ? `<a href="${esc(request.url)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ''}<div class="k-inline"><button class="k-button small" data-k="copy-request" data-index="${index}">Copy request for chat</button><button class="k-button small danger" data-k="remove-request" data-index="${index}">Remove</button></div></li>`).join('') || '<li>No recipe requests saved.</li>'; }
+    function dialog(id, open) { const node = el(id); if (node instanceof HTMLDialogElement) {
+        if (open)
+            node.showModal();
+        else
+            node.close();
+    } }
+    function saveRequest(event) { event.preventDefault(); const url = input('k-request-url').value.trim(), text = input('k-request-text').value.trim(), note = input('k-request-note').value.trim(); if (!url && !text) {
+        el('k-request-status').textContent = 'Add a source link or some recipe text.';
+        return;
+    } if (url && !safeUrl(url)) {
+        el('k-request-status').textContent = 'Use a valid https:// or http:// source link.';
+        return;
+    } const next = [{ id: crypto.randomUUID(), url, text, note, created: new Date().toISOString() }, ...requests]; if (!store('kitchen.requests.v1', JSON.stringify(next)))
+        return; requests = next; renderRequests(); dialog('k-request-dialog', false); showScreen('preferences'); toast('Saved. Copy the request from your inbox to have it adapted.'); }
+    function safeUrl(url) { try {
+        const parsed = new URL(url);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    }
+    catch {
+        return false;
+    } }
+    function preferencePrompt() { return preferences.map(pref => `${pref.kind}: ${pref.text}`).join('\n'); }
+    async function copy(text) { try {
+        await navigator.clipboard.writeText(text);
+        toast('Copied. Paste this into your meal-planning chat.');
+    }
+    catch {
+        toast('Clipboard unavailable. Download a backup to keep your requests.');
+    } }
+    function updateAge() { el('k-plan-age').textContent = plan.endDate < today() ? 'Your saved plan has ended. Build a new stretch whenever you are ready.' : (plan.notes ?? ''); }
+    function invalidateDraft() { draftPlan = null; el('k-accept-plan').hidden = true; el('k-plan-preview').replaceChildren(); }
+    function checked(id) { const node = el(id); return node instanceof HTMLInputElement && node.checked; }
+    function bowl(protein, vegetable) {
+        const id = `go_${protein}`;
+        const servings = plan.bowlServings?.[id] ?? 2;
+        return {
+            id, servings, name: `Japanese Barbecue ${protein === 'salmon' ? 'Salmon' : 'Chicken'} Bowl`, type: 'dinner', ptype: protein, prep: true, url: '#',
+            note: servings === 1 ? 'Your weekly go-to · dinner' : 'Your weekly go-to · dinner + next-day lunch',
+            adapt: `Your own meal template, not a sourced recipe. Use your preferred mild Japanese barbecue sauce and ${vegetable.toLowerCase()}. Keep crunchy components separate until serving.`,
+            ingredients: [
+                { amt: protein === 'salmon' ? `${servings} ${servings === 1 ? 'fillet' : 'fillets'}` : servings === 2 ? '1 lb' : 'As needed', name: protein === 'chicken' ? (plan.chickenCut ?? 'chicken') : protein },
+                { amt: `${servings * 2} tbsp`, name: 'Japanese barbecue sauce (your preferred mild version)' },
+                { amt: `${servings} ${servings === 1 ? 'cup' : 'cups'} cooked`, name: 'rice' },
+                { amt: `${servings} ${servings === 1 ? 'cup' : 'cups'}`, name: vegetable }
+            ],
+            steps: [
+                { title: 'Make the rice', content: 'Cook rice using your usual method, or heat a rice pouch.' },
+                { title: 'Cook your protein', content: `Cook ${protein} using your preferred method to ${protein === 'chicken' ? '165°F' : '145°F'} in the thickest part. Brush or toss with Japanese barbecue sauce near the end so the sauce does not burn.` },
+                { title: 'Prepare the vegetable', content: `Prepare ${vegetable.toLowerCase()} however you enjoy it: roast, steam, stir-fry, or serve crunchy if appropriate.` },
+                { title: servings === 1 ? 'Serve dinner' : 'Build dinner and pack lunch', content: servings === 1 ? 'Serve the protein with rice, the vegetable, and sauce.' : 'Serve with rice and the vegetable. Pack the next-day lunch separately; keep crisp components and extra sauce separate. Refrigerate prepared food promptly and reheat as appropriate.' }
+            ],
+            grocery: [
+                { s: 'Proteins', i: protein === 'salmon' ? 'Salmon fillet' : (plan.chickenCut ?? 'Chicken'), n: isApprovedPlan() && protein === 'chicken' ? '2.5 lb total: 1 lb Tuesday, 1 lb Wednesday, 1/2 lb Sunday' : servings === 1 ? 'Barbecue bowl dinner' : 'Barbecue bowl · dinner + next-day lunch' },
+                { s: 'Produce', i: vegetable, n: isApprovedPlan() && vegetable.toLowerCase() === 'broccoli' ? '5 cups florets total across the plan' : 'Barbecue bowl vegetable' },
+                { s: 'Pantry', i: 'Japanese barbecue sauce', n: isApprovedPlan() ? '4 tbsp, preferred mild version' : 'Preferred mild version' },
+                { s: 'Pantry', i: 'Jasmine rice', n: isApprovedPlan() ? '7 cups cooked total; roughly 2 1/3 cups dry, check package yield' : 'Barbecue bowl' }
+            ]
+        };
+    }
+    function addGoToTemplates() { for (const protein of ['chicken', 'salmon']) {
+        const id = `go_${protein}`;
+        if (!BUILTIN_MEALS[id])
+            BUILTIN_MEALS[id] = bowl(protein, 'Vegetable of your choice');
+    } }
+    function previewPlan() {
+        invalidateDraft();
+        const start = input('k-plan-start').value, end = input('k-plan-end').value;
+        const span = (parseDate(end).getTime() - parseDate(start).getTime()) / 86400000;
+        if (!start || !end || start > end || !Number.isFinite(span) || span > 30) {
+            el('k-plan-status').textContent = 'Choose an ordered date range of up to 31 days for this draft.';
+            return;
+        }
+        const all = Object.values(getAllMeals()).filter(meal => meal.ingredients.length && meal.steps.length);
+        const breakfasts = all.filter(meal => meal.type === 'breakfast');
+        const lunches = all.filter(meal => meal.type === 'lunch' && meal.prep);
+        const dinners = all.filter(meal => meal.type === 'dinner' && !meal.id.startsWith('go_'));
+        if (!breakfasts.length || !lunches.length || !dinners.length) {
+            el('k-plan-status').textContent = 'Add complete breakfast, make-ahead lunch and dinner recipes first.';
+            return;
+        }
+        const use = input('k-plan-use').value.toLowerCase().split(',').map(term => term.trim()).filter(Boolean);
+        const used = new Map();
+        const shared = new Set();
+        function pick(pool, quick) { const sorted = [...pool].sort((a, b) => score(b) - score(a)); const chosen = sorted[0]; if (!chosen)
+            throw new Error('No recipes available'); used.set(chosen.id, (used.get(chosen.id) ?? 0) + 1); chosen.grocery.forEach(item => shared.add(item.i.toLowerCase())); return chosen; function score(meal) { const haystack = meal.ingredients.map(item => item.name).join(' ').toLowerCase(); return use.reduce((sum, term) => sum + (haystack.includes(term) ? 6 : 0), 0) + meal.grocery.filter(item => shared.has(item.i.toLowerCase())).length * .7 - (used.get(meal.id) ?? 0) * 7 + (quick && /quick|20 min|one pan|25 min/.test(meal.note ?? '') ? 3 : 0); } }
+        const protein = input('k-plan-protein').value;
+        const days = [];
+        let previousDinner = '';
+        let pendingBowl = null;
+        if (protein !== 'none') {
+            const vegetable = input('k-plan-veg').value.trim();
+            if (!vegetable || !/[\p{L}\p{N}]/u.test(vegetable) || !/^[\p{L}\p{N} ,()-]+$/u.test(vegetable)) {
+                el('k-plan-status').textContent = 'Enter a vegetable name using letters, numbers, spaces or parentheses.';
+                return;
+            }
+            pendingBowl = bowl(protein, vegetable);
+        }
+        for (let date = parseDate(start); dateStr(date) <= end; date = addDays(date, 1)) {
+            const weekend = date.getDay() === 0 || date.getDay() === 6;
+            const breakfast = pick(breakfasts, false);
+            const dinner = days.length === 0 && pendingBowl ? pendingBowl : pick(dinners, date.getDay() === 2 || date.getDay() === 4);
+            const leftover = checked('k-plan-leftovers') && previousDinner.startsWith('go_');
+            const lunchId = leftover ? previousDinner : pick(lunches, false).id;
+            days.push({ date: dateStr(date), b: breakfast.id, l: lunchId, lPrep: true, d: dinner.id, isOut: false, skipBreakfast: weekend && !checked('k-plan-weekend-breakfast'), skipLunch: weekend && !checked('k-plan-weekend-lunch'), skipDinner: weekend && !checked('k-plan-weekend-dinner') });
+            previousDinner = weekend && !checked('k-plan-weekend-dinner') ? '' : dinner.id;
+        }
+        draftPlan = { startDate: start, endDate: end, weekType: currentWeek, days };
+        el('k-plan-preview').innerHTML = days.map(day => `<article><strong>${esc(formatFull(day.date))}</strong>Breakfast: ${day.skipBreakfast ? 'Out / skipped' : esc(getMeal(day.b)?.name ?? '')}<br>Lunch: ${day.skipLunch ? 'Out / skipped' : esc(getMeal(day.l)?.name ?? '')}<br>Dinner: ${day.skipDinner ? 'Out / skipped' : esc(getMeal(day.d)?.name ?? '')}</article>`).join('');
+        el('k-plan-status').textContent = 'Draft only. Uses recipe overlap, not AI adaptation. Review meals against any new preferences before saving.';
+        el('k-accept-plan').hidden = false;
+    }
+    function planPrompt() { return `Plan meals from ${input('k-plan-start').value} through ${input('k-plan-end').value}.\nUse up: ${input('k-plan-use').value || 'No specific ingredients'}.\nBarbecue bowl: ${input('k-plan-protein').value}, vegetable: ${input('k-plan-veg').value}. Next-day bowl leftovers: ${checked('k-plan-leftovers')}.\nWeekend meals at home: breakfast ${checked('k-plan-weekend-breakfast')}, lunch ${checked('k-plan-weekend-lunch')}, dinner ${checked('k-plan-weekend-dinner')}. Ask about exceptions per day if needed.\nPreferences:\n${preferencePrompt()}\nUse shared ingredients and substantial prepared-ahead weekday lunches. Return the plan, complete groceries, and prep schedule.`; }
+    function cookStorageKey() { const revision = getMeal(currentMealId)?.revision; return `kitchen.cook.${currentMealId}${revision ? `.${revision}` : ""}`; }
+    function cookChecks() { const meal = getMeal(currentMealId); if (!meal)
+        return; store(cookStorageKey(), JSON.stringify(cookState)); el('k-cook-progress').textContent = `${Object.values(cookState.stepsDone).filter(Boolean).length} of ${meal.steps.length} steps done · progress saved`; }
+    function restoreChecks() { const data = load(cookStorageKey()); cookState = { ingredientsDone: {}, stepsDone: {} }; if (record(data)) {
+        for (const key of ['ingredientsDone', 'stepsDone']) {
+            const entries = data[key];
+            if (record(entries))
+                for (const [index, value] of Object.entries(entries))
+                    if (typeof value === 'boolean') {
+                        if (key === 'ingredientsDone')
+                            cookState.ingredientsDone[index] = value;
+                        else
+                            cookState.stepsDone[index] = value;
+                    }
+        }
+    } }
+    function paintChecks() { const meal = getMeal(currentMealId); if (!meal)
+        return; meal.ingredients.forEach((_, index) => { const node = el(`cook-ing-${index}`); const done = !!cookState.ingredientsDone[index]; node.classList.toggle('done', done); node.setAttribute('aria-pressed', String(done)); node.querySelector('.cook-ing-check')?.classList.toggle('checked', done); }); meal.steps.forEach((_, index) => { const node = el(`cook-step-${index}`); node.classList.toggle('done', !!cookState.stepsDone[index]); const button = node.querySelector('[data-k="step"]'); if (button) {
+        button.textContent = cookState.stepsDone[index] ? 'Done — undo' : 'Mark step done';
+        button.setAttribute('aria-pressed', String(!!cookState.stepsDone[index]));
+    } }); cookChecks(); }
+    function timerKey(index) { return `${currentMealId}:${index}`; }
+    function seconds(timer) { return timer.end === null ? timer.remaining : Math.max(0, Math.ceil((timer.end - Date.now()) / 1000)); }
+    function timeLabel(total) { const hours = Math.floor(total / 3600); const minutes = Math.floor(total % 3600 / 60); return `${hours ? `${hours}:` : ''}${String(minutes).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`; }
+    function saveTimers() { store('kitchen.timers.v1', JSON.stringify(timers)); }
+    function tick() { const meal = getMeal(currentMealId); if (meal)
+        meal.steps.forEach((step, index) => { if (!step.timerSeconds)
+            return; const timer = timers.find(item => item.key === timerKey(index)); const total = timer ? seconds(timer) : step.timerSeconds; const clock = document.getElementById(`k-clock-${index}`); if (clock)
+            clock.textContent = total === 0 ? 'Ready!' : timeLabel(total); const button = document.getElementById(`k-timer-${index}`); if (button)
+            button.textContent = timer?.end !== null && timer?.end !== undefined && total > 0 ? 'Pause' : total === 0 ? 'Restart timer' : 'Start timer'; document.getElementById(`k-timer-row-${index}`)?.classList.toggle('complete', !!timer && total === 0); }); const completed = timers.filter(timer => timer.end !== null && seconds(timer) === 0); const banner = el('k-timer-banner'); banner.hidden = completed.length === 0; banner.textContent = completed.length ? `Timer finished: ${completed.map(timer => timer.title).join(', ')}. Check your food before continuing.` : ''; }
+    function toggleTimer(index, reset) { const step = getMeal(currentMealId)?.steps[index]; if (!step?.timerSeconds)
+        return; let timer = timers.find(item => item.key === timerKey(index)); if (!timer) {
+        timer = { key: timerKey(index), title: step.title, end: null, remaining: step.timerSeconds, duration: step.timerSeconds };
+        timers.push(timer);
+    } const remaining = seconds(timer); if (reset) {
+        timer.end = null;
+        timer.remaining = timer.duration;
+    }
+    else if (timer.end !== null && remaining > 0) {
+        timer.remaining = remaining;
+        timer.end = null;
+    }
+    else {
+        timer.remaining = remaining > 0 ? remaining : timer.duration;
+        timer.end = Date.now() + timer.remaining * 1000;
+    } saveTimers(); tick(); }
+    async function acquireWake() { if (!('wakeLock' in navigator)) {
+        toast('Screen wake lock is unavailable in this browser.');
+        wantsWake = false;
+        return;
+    } try {
+        wake = await navigator.wakeLock.request('screen');
+        if (!wantsWake) {
+            await wake.release();
+            wake = null;
+            return;
+        }
+        el('k-wake').textContent = 'Screen kept awake';
+        wake.addEventListener('release', () => { wake = null; el('k-wake').textContent = 'Keep screen awake'; });
+    }
+    catch {
+        toast('Could not keep the screen awake. Try again while this page is visible.');
+    } }
+    function installCookMode() {
+        openCookMode = (id) => {
+            const meal = getMeal(id);
+            if (!meal)
+                return;
+            returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            currentMealId = id;
+            restoreChecks();
+            el('cook-title').textContent = meal.name;
+            el('cook-source').textContent = meal.note ?? '';
+            showServings(meal);
+            const adapt = el('cook-adapt-note');
+            adapt.hidden = !meal.adapt;
+            adapt.style.display = meal.adapt ? 'block' : 'none';
+            adapt.textContent = meal.adapt ? `Adaptations: ${meal.adapt}` : '';
+            el('cook-ing-list').innerHTML = meal.ingredients.map((ingredient, index) => `<button class="cook-ing-row" id="cook-ing-${index}" data-k="ingredient" data-index="${index}" aria-pressed="false"><span class="cook-ing-check" aria-hidden="true"><span class="check-mark">✓</span></span><span class="cook-ing-amt">${esc(ingredient.amt)}</span><span class="cook-ing-name">${esc(ingredient.name)}</span></button>`).join('') || '<p class="k-empty">This saved recipe has no ingredients yet.</p>';
+            el('cook-steps').innerHTML = meal.steps.map((step, index) => `<article class="cook-step" id="cook-step-${index}"><span class="cook-step-num">${index + 1}</span><div class="cook-step-body"><h3 class="cook-step-title">${esc(step.title)}</h3><p class="cook-step-content">${esc(step.content)}</p>${step.timerSeconds ? `<div class="k-timer-row" id="k-timer-row-${index}"><span class="k-timer-clock" id="k-clock-${index}" aria-label="Time remaining"></span><button class="k-button small" data-k="timer" data-index="${index}" id="k-timer-${index}">Start timer</button><button class="k-button small" data-k="reset-timer" data-index="${index}">Reset</button></div>` : ''}<button class="k-button small" data-k="step" data-index="${index}" aria-pressed="false">Mark step done</button></div></article>`).join('') || '<p class="k-empty">This saved recipe has no steps yet.</p>';
+            const link = el('cook-original-link');
+            if (link instanceof HTMLAnchorElement) {
+                link.hidden = !meal.url || !safeUrl(meal.url);
+                link.style.display = link.hidden ? 'none' : 'block';
+                if (meal.url && safeUrl(meal.url))
+                    link.href = meal.url;
+                link.rel = 'noopener noreferrer';
+            }
+            el('cook-overlay').classList.add('show');
+            el('cook-overlay').scrollTop = 0;
+            for (const node of document.querySelectorAll('.screen,.bottom-nav'))
+                if (node instanceof HTMLElement)
+                    node.inert = true;
+            paintChecks();
+            tick();
+            const close = document.querySelector('.cook-close-btn');
+            if (close instanceof HTMLElement)
+                close.focus();
+        };
+        toggleCookIngredient = (index) => { cookState.ingredientsDone[index] = !cookState.ingredientsDone[index]; paintChecks(); };
+        toggleCookStep = (index) => { cookState.stepsDone[index] = !cookState.stepsDone[index]; paintChecks(); };
+        closeCookMode = () => { el('cook-overlay').classList.remove('show'); for (const node of document.querySelectorAll('.screen,.bottom-nav'))
+            if (node instanceof HTMLElement)
+                node.inert = false; wantsWake = false; if (wake)
+            void wake.release(); returnFocus?.focus(); };
+    }
+    function downloadBackup() { const data = {}; for (let index = 0; index < localStorage.length; index++) {
+        const key = localStorage.key(index);
+        if (key && (key.startsWith('meal') || key.startsWith('kitchen.')))
+            data[key] = localStorage.getItem(key) ?? '';
+    } const url = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, exported: new Date().toISOString(), storage: data }, null, 2)], { type: 'application/json' })); const anchor = document.createElement('a'); anchor.href = url; anchor.download = `my-kitchen-${today()}.json`; anchor.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); }
+    function handleAction(event) {
+        if (!(event.target instanceof Element))
+            return;
+        const target = event.target.closest('[data-k]');
+        if (!(target instanceof HTMLElement))
+            return;
+        const action = target.dataset.k;
+        const index = Number(target.dataset.index ?? '-1');
+        if (action === 'request') {
+            dialog('k-request-dialog', true);
+        }
+        if (action === 'close-request')
+            dialog('k-request-dialog', false);
+        if (action === 'plan') {
+            invalidateDraft();
+            input('k-plan-start').value = today();
+            input('k-plan-end').value = dateStr(addDays(new Date(), 4));
+            dialog('k-plan-dialog', true);
+        }
+        if (action === 'close-plan')
+            dialog('k-plan-dialog', false);
+        if (action === 'accept-plan' && draftPlan) {
+            const protein = input('k-plan-protein').value;
+            if (protein !== 'none') {
+                const meal = bowl(protein, input('k-plan-veg').value.trim());
+                customRecipes = customRecipes.filter(recipe => recipe.id !== meal.id);
+                customRecipes.push({ ...meal, isCustom: true });
+            }
+            plan = draftPlan;
+            activeDay = 0;
+            checkedItems = {};
+            save();
+            renderAll();
+            updateAge();
+            dialog('k-plan-dialog', false);
+            showScreen('plan');
+            toast('Your plan is ready. Review each day and check Shop for groceries.');
+            draftPlan = null;
+        }
+        if (action === 'copy-plan')
+            void copy(planPrompt());
+        if (action === 'remove-pref' || action === 'edit-pref') {
+            const preference = preferences[index];
+            if (!preference)
+                return;
+            if (action === 'edit-pref') {
+                input('k-pref-kind').value = preference.kind;
+                input('k-pref-text').value = preference.text;
+                input('k-pref-text').focus();
+                editingPreference = index;
+                return;
+            }
+            editingPreference = null;
+            const next = preferences.filter((_, position) => position !== index);
+            if (store('kitchen.preferences.v1', JSON.stringify(next))) {
+                preferences = next;
+                renderPreferences();
+            }
+        }
+        if (action === 'remove-request') {
+            const next = requests.filter((_, position) => position !== index);
+            if (store('kitchen.requests.v1', JSON.stringify(next))) {
+                requests = next;
+                renderRequests();
+            }
+        }
+        if (action === 'copy-request') {
+            const request = requests[index];
+            if (request)
+                void copy(`Adapt this recipe for me.\nSource: ${request.url || 'Pasted recipe'}\n${request.text}\nWhat appeals to me / requested changes: ${request.note}\n\nMy preferences:\n${preferencePrompt()}\n\nKeep the original appeal, explain substitutions, reuse ingredients where practical, and return full ingredients, steps, groceries and Cook Mode guidance. Do not invent missing source details.`);
+        }
+        if (action === 'ingredient')
+            toggleCookIngredient(index);
+        if (action === 'step')
+            toggleCookStep(index);
+        if (action === 'timer')
+            toggleTimer(index, false);
+        if (action === 'reset-timer')
+            toggleTimer(index, true);
+        if (action === 'reset-cook') {
+            if (window.confirm('Clear the ingredient and step checks for this recipe? Timers will be kept.')) {
+                cookState = { ingredientsDone: {}, stepsDone: {} };
+                paintChecks();
+            }
+        }
+        if (action === 'wake') {
+            wantsWake = !wantsWake;
+            if (wantsWake)
+                void acquireWake();
+            else if (wake)
+                void wake.release();
+        }
+        if (action === 'backup')
+            downloadBackup();
+    }
+    const originalRenderHome = renderHome;
+    renderHome = () => { originalRenderHome(); const reminder = plan.prepByDate?.[today()]; if (reminder) {
+        el('prep-text').textContent = reminder;
+        el('prep-reminder').style.display = 'flex';
+    } };
+    // Inventory belongs to this plan only. Preserve browser recipes, including custom additions.
+    const originalAllMeals = getAllMeals;
+    getAllMeals = () => {
+        const all = originalAllMeals();
+        if (isApprovedPlan())
+            for (const id of approvedRecipeIds) {
+                const meal = BUILTIN_MEALS[id];
+                if (meal)
+                    all[id] = meal;
+            }
+        if (plan.bowlVegetable)
+            for (const protein of ['chicken', 'salmon'])
+                all[`go_${protein}`] = bowl(protein, plan.bowlVegetable);
+        return all;
+    };
+    derivedGroceryList = () => {
+        const prepared = { ...plan.preparedMeals };
+        const needed = new Set();
+        for (const day of plan.days) {
+            if (day.isOut)
+                continue;
+            for (const [id, skip] of [[day.b, day.skipBreakfast], [day.l, day.skipLunch], [day.d, day.skipDinner]]) {
+                if (skip)
+                    continue;
+                const remaining = prepared[id] ?? 0;
+                if (remaining > 0) {
+                    prepared[id] = remaining - 1;
+                    continue;
+                }
+                needed.add(id);
+            }
+        }
+        const stocked = new Set((plan.stockedItems ?? []).map(item => item.toLowerCase()));
+        const seen = new Map();
+        for (const id of needed)
+            for (const ingredient of getMeal(id)?.grocery ?? []) {
+                const key = ingredient.i.toLowerCase();
+                if (!stocked.has(key) && !seen.has(key))
+                    seen.set(key, ingredient);
+            }
+        const sections = {};
+        for (const ingredient of seen.values()) {
+            const items = sections[ingredient.s] ?? [];
+            items.push({ item: ingredient.i, note: ingredient.n });
+            sections[ingredient.s] = items;
+        }
+        const additions = customGrocery[`${currentWeek}_custom`] ?? [];
+        if (additions.length)
+            sections['My additions'] = additions.map(item => ({ item: item.item, note: item.note ?? '' }));
+        return sections;
+    };
+    installShell();
+    addGoToTemplates();
+    installCookMode();
+    save();
+    renderAll();
+    window.setInterval(tick, 1000);
+    return { toast };
+})();
+
+</script>
+</body>
+</html>
